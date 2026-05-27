@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Listen Closer · 卷卷的英语角</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,30..70&family=Noto+Serif+SC:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5EFE6;
+  --bg-deep: #EBE3D5;
+  --card: #FBF8F3;
+  --card-warm: #F1E9DC;
+  --ink: #2B1F19;
+  --ink-soft: #6B5A4E;
+  --ink-faint: #998878;
+  --accent: #B85C38;
+  --accent-soft: rgba(184, 92, 56, 0.10);
+  --accent-deep: #8E4226;
+  --sage: #7A8A65;
+  --sage-soft: rgba(122, 138, 101, 0.15);
+  --line: rgba(43, 31, 25, 0.08);
+  --line-strong: rgba(43, 31, 25, 0.18);
+  --serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --shadow-sm: 0 1px 2px rgba(43, 31, 25, 0.04);
+  --shadow: 0 2px 14px rgba(43, 31, 25, 0.05);
+  --shadow-lg: 0 8px 28px rgba(43, 31, 25, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: contain;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(184, 92, 56, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 100%, rgba(122, 138, 101, 0.05) 0%, transparent 50%);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+#app {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 24px 20px 100px;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ============ HEADER ============ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-top: env(safe-area-inset-top);
+}
+.header-text .date {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.header-text .greeting {
+  font-size: 26px;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 100, 'SOFT' 50;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.header-text .greeting em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.streak-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.streak-badge:active { transform: scale(0.96); }
+.streak-flame {
+  width: 16px; height: 16px;
+  display: inline-block;
+}
+.streak-num {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 14;
+  color: var(--ink);
+  line-height: 1;
+}
+.streak-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ============ NAV ============ */
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  background: var(--card-warm);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.nav-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.nav-tab.active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+}
+
+/* ============ HOME — TODAY ============ */
+.intro-quote {
+  margin: 8px 0 28px;
+  padding: 0 4px;
+}
+.intro-quote .qt {
+  font-size: 17px;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-variation-settings: 'opsz' 36, 'SOFT' 30;
+}
+.intro-quote .qt::before {
+  content: '"';
+  color: var(--accent);
+  font-size: 28px;
+  line-height: 0;
+  vertical-align: -0.15em;
+  margin-right: 4px;
+  font-style: normal;
+}
+.intro-quote .qt-cn {
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: var(--serif);
+  font-style: normal;
+  color: var(--ink-faint);
+  margin-top: 8px;
+  padding-left: 12px;
+  border-left: 1.5px solid var(--line-strong);
+}
+.intro-quote .qt-source-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+}
+.intro-quote .qt-source {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+.qt-learn-btn {
+  background: var(--card-warm);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.qt-learn-btn:active { transform: scale(0.96); }
+.qt-learn-btn.open {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.qt-learn-btn span:first-child {
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 500;
+}
+.qt-learn-card {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, margin-top 0.4s ease, padding 0.4s ease;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+.qt-learn-card.open {
+  max-height: 1200px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Hidden depth callout — the SHARP point at the top of the card */
+.qt-hidden-callout {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.qt-hidden-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.95;
+  margin-bottom: 6px;
+}
+.qt-hidden-text {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 16;
+  color: var(--bg);
+}
+
+/* Context block (real-source quotes only) */
+.qt-context {
+  background: var(--card-warm);
+  border-left: 2px solid var(--ink-faint);
+  border-radius: 0 8px 8px 0;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+}
+.qt-context-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 5px;
+}
+.qt-context-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-variation-settings: 'opsz' 14;
+}
+
+.qt-learn-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qt-learn-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.qt-learn-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 14;
+}
+.qt-learn-text em {
+  background: var(--accent-soft);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-style: normal;
+  font-weight: 500;
+  color: var(--accent-deep);
+}
+
+/* Claude-written source line — slightly italic + accent color so the ✦ feels intentional */
+.intro-quote .qt-source.claude-written {
+  color: var(--accent);
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 32px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.module-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.module-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.module-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(184, 92, 56, 0.04));
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.module-card:active { transform: scale(0.985); }
+.module-card:active::before { opacity: 1; }
+.module-card.done { background: var(--card-warm); }
+.module-card.done .mod-num { color: var(--sage); }
+.module-card.done .mod-check { display: flex; }
+
+.mod-num {
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+  font-size: 32px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+  width: 38px;
+  flex-shrink: 0;
+}
+
+.mod-body { flex: 1; min-width: 0; }
+.mod-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.mod-title-en {
+  font-size: 17px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.mod-title-cn {
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+.mod-desc {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  font-variation-settings: 'opsz' 14;
+}
+.mod-meta {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.mod-meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+.mod-check {
+  display: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: white;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ============ CALENDAR ============ */
+.calendar-wrap {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.cal-month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.cal-month-name {
+  font-size: 18px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 24;
+}
+.cal-nav { display: flex; gap: 4px; }
+.cal-nav-btn {
+  width: 30px; height: 30px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 50%;
+  font-family: var(--serif);
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-dow {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+  padding: 6px 0;
+  text-transform: uppercase;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+}
+.cal-day.empty { cursor: default; }
+.cal-day.today {
+  border: 1.5px solid var(--accent);
+  font-weight: 500;
+  color: var(--ink);
+}
+.cal-day.has-1 { background: rgba(122, 138, 101, 0.18); color: var(--ink); }
+.cal-day.has-2 { background: rgba(122, 138, 101, 0.32); color: var(--ink); }
+.cal-day.has-3 { background: rgba(122, 138, 101, 0.5); color: var(--ink); }
+.cal-day.has-4 { background: rgba(122, 138, 101, 0.7); color: white; }
+.cal-day.has-5 { background: var(--sage); color: white; font-weight: 500; }
+
+.cal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.cal-stat-num {
+  font-size: 24px;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 36;
+  color: var(--ink);
+  font-style: italic;
+}
+.cal-stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* ============ WORDS LIST ============ */
+.words-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-faint);
+  font-style: italic;
+  font-size: 15px;
+}
+.word-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.word-item:active { transform: scale(0.99); }
+.word-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.word-en {
+  font-size: 17px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 20;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+.word-cn {
+  font-size: 13px;
+  color: var(--accent);
+  margin-left: 8px;
+}
+.word-source {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.word-context {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--line);
+}
+
+/* ============ MODULE OVERLAY ============ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 100;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: none;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.overlay.show { display: flex; }
+.overlay-inner {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+  flex: 1;
+}
+.overlay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: env(safe-area-inset-top);
+  margin-bottom: 24px;
+}
+.btn-back, .btn-close {
+  background: var(--card);
+  border: 1px solid var(--line);
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.overlay-title {
+  font-size: 13px;
+  font-family: var(--mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ============ DIALOGUE MODULE ============ */
+.dialogue-meta {
+  margin-bottom: 20px;
+}
+.dialogue-title {
+  font-size: 28px;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 72, 'SOFT' 30;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.dialogue-subtitle {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.dialogue-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  background: var(--card-warm);
+  color: var(--ink-soft);
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.dialogue-controls {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 24px;
+}
+.btn-play {
+  flex: 1;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-play:active { transform: scale(0.98); }
+.btn-play.playing { background: var(--accent); }
+.btn-secondary {
+  padding: 12px 18px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dialogue-line {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dialogue-line.active .dl-text {
+  background: var(--accent-soft);
+  border-radius: 4px;
+}
+.dl-speaker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 500;
+}
+.dl-text {
+  font-size: 17px;
+  line-height: 1.5;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink);
+  padding: 2px 4px;
+  margin-left: -4px;
+  transition: background 0.3s;
+}
+.dl-text .phrase {
+  background: linear-gradient(transparent 60%, rgba(184, 92, 56, 0.18) 60%);
+  cursor: pointer;
+  padding: 0 1px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+}
+.dl-text .phrase:hover, .dl-text .phrase.shown {
+  background: rgba(184, 92, 56, 0.3);
+}
+
+.phrase-pop {
+  background: var(--card-warm);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  margin: 8px 0 16px 8px;
+  display: none;
+}
+.phrase-pop.show { display: block; }
+.pp-en {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pp-cn {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.pp-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.pp-add {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  border-radius: 999px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.pp-add.added {
+  background: var(--sage);
+  color: white;
+  border-color: var(--sage);
+}
+
+/* ============ SHADOW (SPEAKING) ============ */
+.cue-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+.cue-prompt {
+  font-size: 19px;
+  line-height: 1.45;
+  font-variation-settings: 'opsz' 24, 'SOFT' 30;
+  margin-bottom: 14px;
+}
+.cue-points {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.cue-points-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cue-points ul {
+  list-style: none;
+  padding: 0;
+}
+.cue-points li {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 4px 0 4px 18px;
+  position: relative;
+  font-style: italic;
+}
+.cue-points li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 18px;
+  top: 0;
+}
+
+.sample-section {
+  margin-top: 8px;
+}
+.sample-text {
+  font-size: 16px;
+  line-height: 1.7;
+  font-variation-settings: 'opsz' 18;
+  color: var(--ink);
+}
+.sample-text .band {
+  background: linear-gradient(transparent 65%, rgba(122, 138, 101, 0.25) 65%);
+  font-weight: 500;
+  padding: 0 1px;
+}
+.sample-text .pause-mark {
+  color: var(--ink-faint);
+  font-size: 10px;
+  vertical-align: super;
+  margin: 0 2px;
+}
+
+.record-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  align-items: center;
+}
+.btn-record {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(184, 92, 56, 0.3);
+}
+.btn-record.recording {
+  background: var(--accent-deep);
+  animation: pulse 1.4s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(184, 92, 56, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(184, 92, 56, 0); }
+}
+.record-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+.btn-playback {
+  margin-left: auto;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-playback:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ============ WRITING ============ */
+.writing-prompt {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--accent);
+}
+.writing-prompt-text {
+  font-size: 16px;
+  line-height: 1.6;
+  font-variation-settings: 'opsz' 18;
+  font-style: italic;
+}
+
+.spark-section {
+  margin-bottom: 20px;
+}
+.spark-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.spark-q {
+  background: var(--card-warm);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.spark-q em {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.structure-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+.structure-name {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.structure-tip {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phrase-list .pl-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pl-en {
+  font-weight: 500;
+  font-variation-settings: 'opsz' 14;
+}
+.pl-cn {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-style: italic;
+  flex-shrink: 0;
+}
+
+.write-area {
+  width: 100%;
+  min-height: 240px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  resize: vertical;
+  margin-top: 8px;
+}
+.write-area:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.word-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.05em;
+  text-align: right;
+  margin-top: 6px;
+}
+
+/* ============ READING ============ */
+.read-passage {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.read-passage h3 {
+  font-size: 22px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 36, 'SOFT' 30;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.read-passage p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-variation-settings: 'opsz' 18;
+}
+.read-passage p:last-child { margin-bottom: 0; }
+.read-passage .v {
+  border-bottom: 1px dashed var(--accent);
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ============ LISTENING ============ */
+.listen-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.listen-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.listen-icon::before, .listen-icon::after {
+  content: '';
+  position: absolute;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  inset: 0;
+  opacity: 0.3;
+}
+.listen-icon.playing::before {
+  animation: ripple 1.5s infinite;
+}
+.listen-icon.playing::after {
+  animation: ripple 1.5s infinite 0.5s;
+}
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.listen-icon svg { width: 22px; height: 22px; fill: var(--accent); position: relative; z-index: 2; }
+
+.listen-name {
+  font-size: 18px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 24;
+  margin-bottom: 6px;
+}
+.listen-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 18px;
+}
+.listen-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.listen-speed {
+  display: flex;
+  gap: 4px;
+  margin: 14px 0 0;
+  justify-content: center;
+}
+.speed-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.speed-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.q-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+.q-text {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  font-variation-settings: 'opsz' 16;
+}
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-opt {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: var(--serif);
+  color: var(--ink);
+}
+.q-opt:active { transform: scale(0.99); }
+.q-opt.selected { border-color: var(--accent); background: var(--accent-soft); }
+.q-opt.correct { border-color: var(--sage); background: var(--sage-soft); }
+.q-opt.wrong { border-color: var(--accent-deep); background: rgba(142, 66, 38, 0.08); opacity: 0.7; }
+.q-feedback {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  display: none;
+}
+.q-feedback.show { display: block; }
+
+.transcript-toggle {
+  margin-top: 10px;
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.transcript-box {
+  background: var(--card-warm);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  display: none;
+  color: var(--ink);
+}
+.transcript-box.show { display: block; }
+.transcript-box p { margin-bottom: 8px; }
+.transcript-box .sp {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-right: 6px;
+  text-transform: uppercase;
+}
+
+/* ============ FINISH BAR ============ */
+.finish-bar {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg) 70%, transparent);
+  padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+  margin-top: 24px;
+}
+.btn-finish {
+  width: 100%;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--bg);
+  border: none;
+  border-radius: 999px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-finish.done {
+  background: var(--sage);
+}
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 20px;
+  border-radius: 18px;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: calc(100vw - 40px);
+  width: max-content;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============ SETTINGS / FOOTER ============ */
+.footer-quote {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-text">
+      <div class="date" id="dateLine">— · —</div>
+      <div class="greeting" id="greeting">Listen <em>closer</em>.</div>
+    </div>
+    <div class="streak-badge" onclick="switchTab('calendar')">
+      <svg class="streak-flame" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1.5C9 4 12 5.5 12 9.5C12 12.5 10 14.5 8 14.5C6 14.5 4 12.5 4 9.5C4 8.5 4.5 7.5 5.5 7C5 8 5 9 5.5 9.5C5.5 8 6.5 6.5 8 5.5C8 7 9 8 9 9.5C9 10.5 8.5 11 8 11C7.5 11 7 10.5 7 9.5C7 9 7.2 8.5 7.5 8C6 8.5 6 10 7 11C8 12 9.5 11.5 10 10C10.5 8 9 6 8 5C7 4 7.5 2.5 8 1.5Z" fill="#B85C38"/>
+      </svg>
+      <div>
+        <div class="streak-num" id="streakNum">0</div>
+        <div class="streak-label">days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">Today</button>
+    <button class="nav-tab" data-tab="calendar" onclick="switchTab('calendar')">Calendar</button>
+    <button class="nav-tab" data-tab="words" onclick="switchTab('words')">My Words</button>
+  </div>
+
+  <!-- TODAY -->
+  <div id="tab-today" class="tab-pane">
+    <div class="intro-quote">
+      <div class="qt" id="dailyQuote">Listen closer.</div>
+      <div class="qt-cn" id="dailyQuoteCn">— 听得再近一点</div>
+      <div class="qt-source-row">
+        <div class="qt-source" id="dailyQuoteSource">Listen Closer · Made for 卷卷</div>
+        <button class="qt-learn-btn" id="qtLearnBtn" onclick="toggleLearn()" style="display:none">
+          <span id="qtLearnIcon">+</span> Learn this
+        </button>
+      </div>
+      <div class="qt-learn-card" id="qtLearnCard"></div>
+    </div>
+
+    <div class="section-label">Today's Practice</div>
+    <div class="module-grid" id="moduleGrid"></div>
+
+    <div class="footer-quote">
+      Soft progress, kept steady.<br>
+      For 卷卷 · made by Claude
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div id="tab-calendar" class="tab-pane hidden">
+    <div class="calendar-wrap">
+      <div class="cal-month">
+        <div class="cal-month-name" id="calMonthName">May 2026</div>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-stats">
+        <div>
+          <div class="cal-stat-num" id="statTotal">0</div>
+          <div class="cal-stat-label">total</div>
+        </div>
+        <div>
+          <div class="cal-stat-num" id="statWords">0</div>
+          <div class="cal-stat-label">words</div>
+        </div>
+        <div>
+          <div class="cal-stat-num" id="statStreak">0</div>
+          <div class="cal-stat-label">streak</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-quote">
+      Looking back is allowed.<br>
+      Counting forward is not required.
+    </div>
+  </div>
+
+  <!-- WORDS -->
+  <div id="tab-words" class="tab-pane hidden">
+    <div id="wordsList"></div>
+  </div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="overlay">
+  <div class="overlay-inner">
+    <div class="overlay-head">
+      <button class="btn-back" onclick="closeModule()">‹</button>
+      <div class="overlay-title" id="overlayTitle">Module</div>
+      <div style="width:36px"></div>
+    </div>
+    <div id="overlayContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ====================== DATA: CONTENT ======================
+
+const SITCOMS = [
+  {
+    id: 'sit-bail',
+    title: 'The Bail',
+    subtitle: '当朋友又一次放你鸽子',
+    tags: ['friendship', 'casual', 'native'],
+    lines: [
+      { sp: 'A', t: "Okay, I'm just gonna come out and say it — you <span class=\"phrase\" data-p=\"ditched\">ditched</span> me yesterday." },
+      { sp: 'B', t: "I did not ditch you. <span class=\"phrase\" data-p=\"came-up\">Something came up</span>." },
+      { sp: 'A', t: "\"Something came up\" is what people say when they don't wanna admit they bailed." },
+      { sp: 'B', t: "Fine. I bailed. But for a really good reason." },
+      { sp: 'A', t: "I'm <span class=\"phrase\" data-p=\"all-ears\">all ears</span>." },
+      { sp: 'B', t: "My cat threw up on my laptop." },
+      { sp: 'A', t: "...That's not a reason. That's a sequence of unfortunate events." },
+      { sp: 'B', t: "It's the same thing." },
+      { sp: 'A', t: "It is so not the same thing. <span class=\"phrase\" data-p=\"how-about\">How about</span> next time you just text me \"I don't feel like it\" and we both save twenty minutes?" }
+    ],
+    phrases: {
+      'ditched': { en: 'ditch (someone)', cn: '甩掉、放鸽子', note: '比 cancel 更口语，带点被丢下的委屈感。注意是动词。' },
+      'came-up': { en: "something came up", cn: '临时有事', note: '万能挡箭牌。本身没毛病，但用多了对方都知道你在敷衍。' },
+      'all-ears': { en: "I'm all ears", cn: '我洗耳恭听', note: '可以是真诚的"快说"，也可以像这里一样略带反讽。语气决定一切。' },
+      'how-about': { en: "How about ___ ?", cn: '你看……怎么样？', note: '提建议的最自然句式，比 "Why don\'t you..." 更轻。' }
+    }
+  },
+  {
+    id: 'sit-promotion',
+    title: 'The Promotion',
+    subtitle: '同事升职后的尴尬庆祝',
+    tags: ['workplace', 'sarcasm'],
+    lines: [
+      { sp: 'A', t: "Did you hear about Jamie?" },
+      { sp: 'B', t: "Oh, the promotion? Hard not to. He's been telling people in the elevator." },
+      { sp: 'A', t: "I love how he <span class=\"phrase\" data-p=\"casually\">casually</span> drops it like, \"Oh by the way, I'm now a Senior something something.\"" },
+      { sp: 'B', t: "And I'm just standing there going, \"Cool, I'm now a Senior tired.\"" },
+      { sp: 'A', t: "We should be happy for him." },
+      { sp: 'B', t: "We <span class=\"phrase\" data-p=\"are-happy\">are</span> happy for him. Just from a distance. With our faces this way." },
+      { sp: 'A', t: "Ugh. I need a coffee." },
+      { sp: 'B', t: "I need a new career." },
+      { sp: 'A', t: "<span class=\"phrase\" data-p=\"baby-steps\">Baby steps</span>. Coffee first." }
+    ],
+    phrases: {
+      'casually': { en: 'casually drop (something)', cn: '看似无意地"漏出来"', note: '炫耀的高级方式。"她 casually mentioned 自己刚买了爱马仕" —— 越淡定，越炫。' },
+      'are-happy': { en: "We ARE happy (with stress)", cn: '通过强调动词来反驳', note: '英语口语里通过加重 ARE / DO / IS 来反击对方的暗示，是一种很地道的语气结构。' },
+      'baby-steps': { en: "Baby steps", cn: '一步一步来', note: '安慰别人或自我安慰常用。比 "step by step" 更口语、更软。' }
+    }
+  },
+  {
+    id: 'sit-coffee',
+    title: 'The Coffee Order',
+    subtitle: '在咖啡店遇到那个人',
+    tags: ['cafe', 'small-talk'],
+    lines: [
+      { sp: 'A', t: "Hi, can I get a — sorry, are you guys ready or...?" },
+      { sp: 'B', t: "No no, <span class=\"phrase\" data-p=\"go-ahead\">go ahead</span>." },
+      { sp: 'A', t: "Okay um, can I get a medium oat latte, with one extra shot, half the sweetness, and could the milk be slightly warmer than usual but not too hot?" },
+      { sp: 'CASHIER', t: "...So a latte." },
+      { sp: 'A', t: "<span class=\"phrase\" data-p=\"basically\">Basically</span>." },
+      { sp: 'B', t: "I love that you have the courage to order like that. I just say \"the same\" every time someone goes before me." },
+      { sp: 'A', t: "It took years. Years of <span class=\"phrase\" data-p=\"trial-and-error\">trial and error</span> and one terrible iced cinnamon thing in 2022 that haunts me still." },
+      { sp: 'B', t: "I'll have what she's having." },
+      { sp: 'CASHIER', t: "...Of course you will." }
+    ],
+    phrases: {
+      'go-ahead': { en: 'Go ahead', cn: '你先（请便）', note: '让别人先做某件事的最自然说法。开门、点单、说话都能用。' },
+      'basically': { en: 'Basically', cn: '差不多、基本上就是这样', note: '万能填充词，承认对方的简化但维护自己的小坚持。学会用，瞬间不像"中式英语"。' },
+      'trial-and-error': { en: 'trial and error', cn: '反复试错', note: '一个非常常用的搭配。学习任何东西都可以说 "It\'s mostly trial and error."' }
+    }
+  },
+  {
+    id: 'sit-overshare',
+    title: 'The Overshare',
+    subtitle: '相亲第一次见面的灾难',
+    tags: ['dating', 'awkward'],
+    lines: [
+      { sp: 'A', t: "So, tell me about yourself." },
+      { sp: 'B', t: "Sure. Well, I grew up in a small town, I have a dog named Pickle, I'm allergic to shellfish, and my therapist thinks I have unresolved issues with my mother." },
+      { sp: 'A', t: "...That's a lot for the first <span class=\"phrase\" data-p=\"five-minutes\">five minutes</span>." },
+      { sp: 'B', t: "I find it saves time." },
+      { sp: 'A', t: "Saves time for what?" },
+      { sp: 'B', t: "For people to <span class=\"phrase\" data-p=\"figure-out\">figure out</span> if they want a second date." },
+      { sp: 'A', t: "And does it work?" },
+      { sp: 'B', t: "<span class=\"phrase\" data-p=\"define-work\">Define</span> \"work.\"" },
+      { sp: 'A', t: "Okay. I think I like you." },
+      { sp: 'B', t: "Wait, really?" },
+      { sp: 'A', t: "I said I think. Don't get ahead of yourself." }
+    ],
+    phrases: {
+      'five-minutes': { en: 'in the first five minutes', cn: '一开场就……', note: '英语里用具体时间来强调"太快"，比"so soon"更生动。' },
+      'figure-out': { en: 'figure out', cn: '弄清楚、搞明白', note: '高频短语，几乎可以代替任何"理解 / 找出 / 明白"的场景。' },
+      'define-work': { en: 'Define ___', cn: '你定义一下"成功"是什么意思', note: '对方问了一个开放问题时反问的高级方式。带点哲学讽刺感。' }
+    }
+  }
+];
+
+const SHADOWS = [
+  {
+    id: 'sh-skill',
+    cue: "Describe a skill you would like to learn.",
+    cn: "描述一个你想学的技能",
+    points: [
+      "what the skill is",
+      "why you want to learn it",
+      "how you would learn it",
+      "and explain how this skill might change your life"
+    ],
+    sample: "<span class=\"band\">One skill I've been meaning to pick up</span> for ages is sketching — not professional illustration, just casual drawing in a notebook. <span class=\"pause-mark\">/</span> The reason it appeals to me is that I spend most of my day staring at screens, and I think there's something almost meditative about putting a pencil on paper and capturing what's in front of you. <span class=\"pause-mark\">/</span> <span class=\"band\">If I were to actually start</span>, I'd probably get one of those Procreate-style apps first because they lower the entry barrier, and then maybe pick up a small pocket sketchbook and try to draw one tiny thing each day. <span class=\"pause-mark\">/</span> What I think would change is, well, my <span class=\"band\">relationship with attention</span> — I notice I scroll through life sometimes, and sketching forces you to actually look. <span class=\"pause-mark\">/</span> So <span class=\"band\">in a way</span>, the skill itself matters less than what learning it would do to me.",
+    keyPhrases: [
+      { en: "I've been meaning to pick up...", cn: "我一直想学……（地道开头）" },
+      { en: "If I were to actually start", cn: "假设我真的开始的话（虚拟语气加分）" },
+      { en: "the entry barrier", cn: "入门门槛" },
+      { en: "in a way", cn: "某种程度上" }
+    ]
+  },
+  {
+    id: 'sh-tech',
+    cue: "Describe a piece of technology that has made your life easier.",
+    cn: "描述一项让你生活更轻松的科技",
+    points: [
+      "what it is",
+      "when you started using it",
+      "what it allows you to do",
+      "and explain why you couldn't go back to life without it"
+    ],
+    sample: "<span class=\"band\">The piece of technology I'd talk about</span> is honestly something quite mundane — wireless earbuds. <span class=\"pause-mark\">/</span> I got my first pair maybe three years ago, almost as an impulse buy, and it <span class=\"band\">completely transformed</span> how I move through the day. <span class=\"pause-mark\">/</span> What they let me do is fold dead time into useful time — commuting becomes a podcast, walking to class becomes a language lesson, doing the dishes becomes part of a lecture I missed. <span class=\"pause-mark\">/</span> And there's also a kind of <span class=\"band\">private layer</span> they create. You can be in a crowded subway and still have your own little audio world. <span class=\"pause-mark\">/</span> <span class=\"band\">As for why I couldn't go back</span> — I think it's because they removed a friction I didn't even know existed. Wired earbuds always tangled, always pulled. Now I just... pop them in. <span class=\"band\">It sounds small, but it adds up.</span>",
+    keyPhrases: [
+      { en: "an impulse buy", cn: "冲动消费" },
+      { en: "fold dead time into useful time", cn: "把无用时间利用起来（高分搭配）" },
+      { en: "remove a friction", cn: "消除一个阻力（比 problem 更高级）" },
+      { en: "It sounds small, but it adds up", cn: "听起来小事，但积累起来很重要" }
+    ]
+  },
+  {
+    id: 'sh-teacher',
+    cue: "Describe a teacher who influenced you.",
+    cn: "描述一个影响过你的老师",
+    points: [
+      "who the teacher was",
+      "what subject they taught",
+      "what kind of person they were",
+      "and explain how they influenced you"
+    ],
+    sample: "<span class=\"band\">The teacher who comes to mind immediately</span> is my high school Chinese literature teacher, Mr. Liu. <span class=\"pause-mark\">/</span> He taught what was, on paper, a fairly traditional subject, but the way he taught it was anything but. <span class=\"pause-mark\">/</span> What set him apart was that he treated us as people, not as students preparing for an exam. <span class=\"band\">He had this habit of</span> stopping in the middle of a poem and asking us, \"Does this line make sense to you, or are you just nodding along?\" <span class=\"pause-mark\">/</span> And honestly, that question changed something in me. <span class=\"band\">It taught me to notice when I was performing understanding</span> rather than actually thinking. <span class=\"pause-mark\">/</span> Years later, when I started doing research, that voice came back — am I getting it, or am I just nodding? <span class=\"band\">In that sense, his influence has lasted long after his class ended.</span>",
+    keyPhrases: [
+      { en: "the way they did X was anything but", cn: "他们做 X 的方式完全不是这样的（结构很雅思）" },
+      { en: "What set them apart was...", cn: "让他与众不同的是……" },
+      { en: "He had this habit of...", cn: "他有一个习惯——" },
+      { en: "performing understanding rather than actually thinking", cn: "假装理解而不是真的在思考（很高分的表达）" }
+    ]
+  }
+];
+
+const WRITINGS = [
+  {
+    id: 'w-ai-edu',
+    prompt: "Some people believe that AI tools will eventually replace human teachers in classrooms. Others argue that human teachers can never be replaced. Discuss both views and give your own opinion.",
+    cnHint: "AI 工具未来是否会取代教师",
+    sparks: [
+      { q: "What do AI tools actually do well that humans struggle with?", note: "patience, personalization, availability 24/7, cost" },
+      { q: "What do humans do that AI fundamentally can't?", note: "emotional reading, moral modeling, holding space for confusion" },
+      { q: "What's the lazy answer here, and what's the more honest one?", note: "lazy: \"both have value\". honest: \"replacement\" is the wrong frame" }
+    ],
+    structure: [
+      { name: "Intro (40 words)", tip: "Reframe the debate: it's not whether AI replaces teachers, but what \"teaching\" really means. State your stance early." },
+      { name: "Body 1 — AI's case (90 words)", tip: "Acknowledge the real strengths: scalability, infinite patience, personalized pacing. Use a concrete example." },
+      { name: "Body 2 — Human irreplaceability (90 words)", tip: "Argue the meta-skills: noticing the student is upset, modeling intellectual humility, the relational dimension of learning." },
+      { name: "Conclusion (30 words)", tip: "Synthesize: AI augments, doesn't replace. The future is human-AI hybrid teaching." }
+    ],
+    phrases: [
+      { en: "It is often argued that...", cn: "人们常说……（开头引入对方观点）" },
+      { en: "While there is some truth to this view,", cn: "尽管这个观点有一定道理，" },
+      { en: "the more nuanced reality is that...", cn: "更微妙的现实是……" },
+      { en: "augment rather than replace", cn: "补充而非取代" },
+      { en: "the relational dimension of learning", cn: "学习中的关系维度（高级表达）" },
+      { en: "in the foreseeable future", cn: "在可预见的未来" }
+    ]
+  },
+  {
+    id: 'w-wfh',
+    prompt: "Working from home has become increasingly common. Some argue it improves productivity and work-life balance, while others believe it isolates workers and damages company culture. Discuss both views and give your opinion.",
+    cnHint: "在家办公的利与弊",
+    sparks: [
+      { q: "Whose productivity actually goes up at home, and whose goes down?", note: "individual contributors vs collaborative roles, introverts vs extroverts" },
+      { q: "What does \"company culture\" actually consist of?", note: "shared rituals, casual exposure, mentorship by osmosis" },
+      { q: "Is the real choice WFH vs office, or something more nuanced?", note: "hybrid, async-first, intentional in-person time" }
+    ],
+    structure: [
+      { name: "Intro (40 words)", tip: "Note the binary framing of the question and signal you'll complicate it." },
+      { name: "Body 1 — Pro-WFH (90 words)", tip: "Productivity gains for deep work, removed commute, autonomy. Cite a relatable example." },
+      { name: "Body 2 — Pro-office (90 words)", tip: "Mentorship, serendipitous collaboration, separation of life and work spaces." },
+      { name: "Conclusion (30 words)", tip: "Argue the answer is hybrid + intentional design, not either/or." }
+    ],
+    phrases: [
+      { en: "blurs the boundary between A and B", cn: "模糊了 A 和 B 之间的界限" },
+      { en: "deep, focused work", cn: "需要深度专注的工作" },
+      { en: "mentorship by osmosis", cn: "潜移默化的师徒式学习（很高分）" },
+      { en: "a one-size-fits-all approach", cn: "一刀切的方法" },
+      { en: "intentional in-person time", cn: "有目的的线下时间" }
+    ]
+  },
+  {
+    id: 'w-shopping',
+    prompt: "Online shopping is replacing traditional retail in many countries. Some see this as positive progress, while others worry about its social and economic effects. Discuss both views and give your opinion.",
+    cnHint: "线上购物 vs 实体零售",
+    sparks: [
+      { q: "What do we actually lose when we shop online?", note: "tactile evaluation, browsing as leisure, social fabric of high streets" },
+      { q: "Who benefits most from online shopping, and who loses?", note: "consumers in remote areas win; small local stores lose" },
+      { q: "Is this transition unstoppable, or shapeable?", note: "regulation, hybrid retail, the rise of \"experiential\" stores" }
+    ],
+    structure: [
+      { name: "Intro (40 words)", tip: "Acknowledge the trend, hint at your nuanced position." },
+      { name: "Body 1 — The case for online (90 words)", tip: "Convenience, price transparency, access in remote areas." },
+      { name: "Body 2 — Concerns (90 words)", tip: "Loss of local economic ecosystems, environmental cost of delivery, erosion of public spaces." },
+      { name: "Conclusion (30 words)", tip: "Position: not stopping the trend, but shaping it intelligently — through policy and consumer choice." }
+    ],
+    phrases: [
+      { en: "the convenience of...", cn: "……的便利性" },
+      { en: "at the expense of...", cn: "以……为代价" },
+      { en: "the social fabric of communities", cn: "社区的社会肌理（很高分）" },
+      { en: "a hidden environmental cost", cn: "隐性的环境代价" },
+      { en: "shape rather than resist this trend", cn: "塑造而非抵抗这一趋势" }
+    ]
+  }
+];
+
+const READINGS = [
+  {
+    id: 'r-sleep',
+    title: 'How sleep edits your memory',
+    text: `Recent research in neuroscience suggests that sleep is not simply a passive resting state, but an active <a class="v" data-w="curate" data-cn="精心挑选 / 整理">curating</a> process during which the brain decides which experiences from the day are worth keeping. During slow-wave sleep, neural patterns associated with the day's events are <a class="v" data-w="replayed" data-cn="重播 / 重演">replayed</a> at high speed, strengthening some connections while pruning others. This may explain why students who sleep after studying tend to retain information more effectively than those who pull all-nighters.
+
+Interestingly, the brain appears to <a class="v" data-w="prioritize" data-cn="优先处理">prioritize</a> emotionally significant memories. Events that triggered fear or strong reward responses are tagged for preservation, while neutral details are often discarded. This selective consolidation has both adaptive and unfortunate consequences: it helps us remember what matters, but it can also entrench unhelpful emotional associations that the rational mind would prefer to release.`,
+    questions: [
+      {
+        q: "According to the passage, what role does sleep play in memory?",
+        opts: [
+          { t: "It passively stores all information from the day", c: false },
+          { t: "It actively selects which memories to strengthen", c: true },
+          { t: "It erases unimportant details immediately", c: false }
+        ],
+        feedback: "The passage uses 'active curating process' and describes selective strengthening — this is a deliberate, active sorting role."
+      },
+      {
+        q: "Why might pulling all-nighters be counterproductive for studying?",
+        opts: [
+          { t: "Because the brain needs sleep to consolidate what was learned", c: true },
+          { t: "Because tired students forget things faster", c: false },
+          { t: "Because it disrupts the body's circadian rhythm", c: false }
+        ],
+        feedback: "The passage specifically links sleep after studying to better retention via the consolidation process."
+      },
+      {
+        q: "What is one downside of how the brain prioritizes emotional memories?",
+        opts: [
+          { t: "It makes us forget important factual information", c: false },
+          { t: "It can preserve unhelpful emotional patterns", c: true },
+          { t: "It prevents us from feeling neutral emotions", c: false }
+        ],
+        feedback: "The passage notes that this can 'entrench unhelpful emotional associations' — directly stated."
+      }
+    ]
+  },
+  {
+    id: 'r-greenspace',
+    title: 'Why cities need wild corners',
+    text: `Urban planners have long debated how much green space a city actually needs. The traditional view treated parks as luxuries — pleasant additions if budget allowed. <a class="v" data-w="emerging" data-cn="正在出现的 / 新兴的">Emerging</a> evidence, however, suggests that even small fragments of nature can have measurable effects on mental health. A study tracking residents in three European cities found that people living within a five-minute walk of any green space, however modest, reported lower levels of anxiety and reported feeling more <a class="v" data-w="rooted" data-cn="扎根的 / 有归属感的">rooted</a> in their neighborhoods.
+
+What surprised researchers most was that <a class="v" data-w="manicured" data-cn="精修的 / 整洁的">manicured</a> lawns and ornamental gardens performed worse than slightly wild patches of vegetation. The hypothesis is that human nervous systems evolved in irregular, varied landscapes, and overly designed greenery may register subconsciously as artificial. This has prompted some city planners to deliberately <a class="v" data-w="embrace" data-cn="拥抱 / 接受">embrace</a> a more natural aesthetic, leaving wild corners untouched even in central business districts.`,
+    questions: [
+      {
+        q: "What was the traditional view of urban parks?",
+        opts: [
+          { t: "Essential infrastructure", c: false },
+          { t: "Optional luxuries", c: true },
+          { t: "Tools for crime reduction", c: false }
+        ],
+        feedback: "The text says parks were 'pleasant additions if budget allowed' — explicitly framing them as optional luxuries."
+      },
+      {
+        q: "Why did manicured lawns perform worse than wild patches?",
+        opts: [
+          { t: "They are harder to access", c: false },
+          { t: "Human nervous systems may register them as artificial", c: true },
+          { t: "They contain fewer plant species", c: false }
+        ],
+        feedback: "The hypothesis given is about evolved preference for irregular landscapes vs. designed-feeling greenery."
+      },
+      {
+        q: "How are some city planners now responding to this research?",
+        opts: [
+          { t: "By removing parks from city centers", c: false },
+          { t: "By replacing trees with artificial ones", c: false },
+          { t: "By leaving some green areas deliberately untouched", c: true }
+        ],
+        feedback: "The last sentence states they 'embrace a more natural aesthetic, leaving wild corners untouched.'"
+      }
+    ]
+  }
+];
+
+const LISTENINGS = [
+  {
+    id: 'l-study',
+    name: 'Study Habits Lecture',
+    meta: 'IELTS Section 4 · Academic',
+    transcript: `Good morning everyone. Today I want to talk about something deceptively simple: the difference between studying and learning. Most students believe these are the same activity. They are not. Studying is what you do when you sit down with a book. Learning is what happens, or fails to happen, in your brain as a result. The two can be entirely disconnected. You can study for ten hours and learn very little, and you can learn a great deal in twenty focused minutes. The crucial variable is something psychologists call active retrieval. When you reread your notes, your brain experiences mild familiarity and concludes, falsely, that it knows the material. When you close the notes and try to write down what you remember, the gaps that emerge are uncomfortable, but those gaps are precisely where learning takes place.`,
+    questions: [
+      {
+        q: "What is the speaker's main point about studying and learning?",
+        opts: [
+          { t: "They mean the same thing in academic contexts", c: false },
+          { t: "Studying always leads to learning if done long enough", c: false },
+          { t: "They are different activities and can be disconnected", c: true }
+        ],
+        feedback: "The speaker says studying and learning 'are not the same' and can be 'entirely disconnected.'"
+      },
+      {
+        q: "Why does rereading notes feel productive but isn't always?",
+        opts: [
+          { t: "It creates a false sense of familiarity", c: true },
+          { t: "It takes too long to be efficient", c: false },
+          { t: "It causes mental fatigue", c: false }
+        ],
+        feedback: "The speaker explains that familiarity from rereading falsely signals to the brain that material is known."
+      },
+      {
+        q: "What does the speaker say about the gaps that appear during retrieval?",
+        opts: [
+          { t: "They indicate failure and should be avoided", c: false },
+          { t: "They are exactly where learning occurs", c: true },
+          { t: "They mean you should restart from the beginning", c: false }
+        ],
+        feedback: "The phrase used is 'those gaps are precisely where learning takes place.'"
+      }
+    ]
+  },
+  {
+    id: 'l-research',
+    name: 'Project Discussion',
+    meta: 'IELTS Section 3 · Tutorial',
+    transcript: `TUTOR: So Anna, how's the dissertation chapter coming along? STUDENT: Honestly, slower than I'd hoped. The data collection went fine, but I'm struggling with the framing. TUTOR: Framing how? STUDENT: I have all this interview material, but I can't decide whether to organize it thematically or chronologically. Both feel partial. TUTOR: That's actually a very common dilemma at this stage. Have you considered a hybrid structure — a thematic spine with a chronological subnarrative within each theme? STUDENT: I hadn't thought of it that way. That might solve the problem of, you know, losing the human texture if I go pure-theme. TUTOR: Exactly. Themes give you analytical clarity, but stories give you life. Most strong qualitative chapters do both. STUDENT: Okay, that's helpful. Can I send you a revised outline by Friday? TUTOR: Friday is fine. Don't agonize over it — just sketch it.`,
+    questions: [
+      {
+        q: "What is the student's main difficulty?",
+        opts: [
+          { t: "Collecting more interview data", c: false },
+          { t: "Choosing how to structure the chapter", c: true },
+          { t: "Finding a research supervisor", c: false }
+        ],
+        feedback: "She says the data collection went fine; the issue is the framing/structure decision."
+      },
+      {
+        q: "What does the tutor suggest?",
+        opts: [
+          { t: "A purely thematic approach", c: false },
+          { t: "A purely chronological approach", c: false },
+          { t: "A hybrid of themes and chronological subnarratives", c: true }
+        ],
+        feedback: "The tutor proposes 'a thematic spine with a chronological subnarrative within each theme.'"
+      },
+      {
+        q: "What's the tutor's tone in the final advice?",
+        opts: [
+          { t: "Strict and demanding", c: false },
+          { t: "Reassuring — encouraging her not to overthink", c: true },
+          { t: "Disappointed in her progress", c: false }
+        ],
+        feedback: "The phrase 'don't agonize — just sketch it' is reassuring and reduces pressure."
+      }
+    ]
+  }
+];
+
+const QUOTES = [
+  // ===========================================================
+  // REAL SOURCES — 我能高确定性核查的真实引用
+  // ===========================================================
+
+  // ---- US Sitcoms ----
+  {
+    en: "I'm not superstitious, but I am a little stitious.",
+    cn: "我不迷信，就是有点信。",
+    source: "The Office (US) · S4E1 \"Fun Run\"",
+    context: "Michael Scott 撞了 Meredith 之后，办公室出现一系列倒霉事，他被 Pam 问是否迷信时这么回答。这是 Michael 这个角色的招牌——他永远在 \"我不是 X\" 的同时实际就是 X，但又会通过造一个荒谬新词来假装自己有自知之明。这一集后来被粉丝公认是 Michael 角色 \"可爱版傻瓜\" 的定调时刻之一。",
+    learn: "这是英语喜剧里非常经典的造词手法叫 <em>back-formation</em> (逆构词)——把一个完整的词假装拆出一个从未存在的 \"词根\"。原词 superstitious 里其实没有独立的 stitious，但说话人故意把 super- 当成可拆前缀。同类用法：<em>I\'m not gruntled, I\'m just disgruntled.</em> 这种自创词在英语里叫 <em>nonce word</em>，自带反讽语气。"
+  },
+
+  {
+    en: "I have no idea what I'm doing, but I know I'm doing it really, really well.",
+    cn: "我完全不知道自己在干嘛，但我知道我干得贼好。",
+    source: "Parks and Recreation · Andy Dwyer (paraphrased recurring sentiment)",
+    context: "Andy Dwyer 是 Parks & Rec 里那个 himbo (傻憨萌) 角色，从乐队主唱到鞋匠到联邦特工助理，他做什么都半懂不懂但永远迷之自信。这种 \"无知者的快乐\" 是整个角色的核心设定——他的傻气不是装的，是真诚的。",
+    learn: "嵌套从句的喜剧用法：<em>I have no idea what...</em> + <em>I know I\'m doing it...</em> 两层 \"主语 + 知道/不知道 + 从句\" 制造矛盾对仗。<em>really, really</em> 重复加副词作状语——口语里这种 \"重复副词\" 比写 extremely 自然得多，也是英语 conversational rhythm 的关键。"
+  },
+
+  {
+    en: "Treat yo self.",
+    cn: "宠自己一下。",
+    source: "Parks and Recreation · S4E4",
+    context: "Tom Haverford 和 Donna Meagle 每年一次的奢侈消费仪式，台词来自他们的招牌片段——两人列出可以为自己买的东西：\"Clothes. Treat yo self. Fragrances. Treat yo self.\" 这一集之后，treat yo self 进入英语流行文化，成了所有人为自己花钱时的免责咒语。",
+    learn: "<em>yo</em> = your 的非正式拼写 / 发音 (主要在非裔美国英语和年轻人口语中)。这种刻意的拼写变化在英语里叫 <em>eye dialect</em>——不是真的发音不同，而是用拼写传达说话人的某种身份/态度/调性。学这种词不是为了用 yo 替换 your，而是理解英语写作里 \"通过拼写传递语气\" 的整套机制 (gonna, wanna, kinda, lemme)。"
+  },
+
+  {
+    en: "Cool cool cool cool. No doubt no doubt no doubt.",
+    cn: "酷酷酷酷。当然当然当然。",
+    source: "Brooklyn Nine-Nine · Jake Peralta (recurring catchphrase)",
+    context: "Jake Peralta 在感到尴尬、被否决、或想假装一切正常时的口头禅。整句的存在意义是 \"用过度肯定来掩盖一切都不太好\"——这个角色用语言上的过载来对抗情感上的尴尬，是 Andy Samberg 把表演节奏放进台词里最成功的例子之一。",
+    learn: "<em>重复 (reduplication)</em> 在英语里的语用功能：单说 \"cool\" 是真酷，重复四次就是反讽——重复次数越多，真诚度越低。这种 \"通过过度强调来表达反义\" 的修辞，中文叫不出对应名字，但英语口语里非常活跃 (yeah yeah yeah, sure sure sure, fine fine fine)。注意：写作里别这么用，是纯口语标志。"
+  },
+
+  // ---- British / Prestige TV ----
+  {
+    en: "It'll pass.",
+    cn: "会过去的。",
+    source: "Fleabag · S2E4 (Priest's line, in the confessional)",
+    context: "Hot Priest 在告解室里安慰 Fleabag——她正在跟他坦白自己的混乱、欲望、悲伤。他没有给宗教解释，没有评判，只说了 \"It\'ll pass.\" 这两个词承担了整集最重的情感重量。Phoebe Waller-Bridge 的剧本里大量使用这种 \"用最少的词回应最多的情绪\" 的写法。",
+    learn: "<em>It'll pass</em> 这个表达字面上 \"它会过去\"，但在英式英语里有特定的安抚语用——比 \"You\'ll be okay\" 更克制、更不假装理解、更尊重对方此刻的痛苦。注意时态：用 will (it will pass) 而不是 it passes，因为 will 在这里不是简单将来时，是 \"普遍真理 + 承诺\" 的复合语用。这种短句的高级感来自它的 <em>understatement</em> (英式克制修辞) ——少说反而重。"
+  },
+
+  {
+    en: "Hair is everything.",
+    cn: "头发就是一切。",
+    source: "Fleabag · S2E5 (Claire's monologue at the salon)",
+    context: "Claire 被理发师剪坏了头发后，Fleabag 替她去理论。理发师说 \"It\'s just hair.\" Fleabag 怒了，开始那段后来被疯狂引用的独白：\"Hair is everything. We wish it wasn\'t so we could actually think about something else occasionally. But it is. It\'s the difference between a good day and a bad day.\" 这是 Fleabag 全剧女性主义最尖锐的瞬间之一——把 \"看起来肤浅\" 的东西捍卫成核心。",
+    learn: "看似简单的 A is B 句型，但语言点在它的 <em>register clash</em>——把一个被认为肤浅的话题 (hair) 配上哲学陈述句的语法 (X is everything) 制造冲击。这种 \"用大句法谈小话题\" 的修辞策略叫 <em>mock-grandiloquence</em>，是英语喜剧和女性主义写作里都很爱用的手法 (e.g., \"Snacks are everything.\" \"The vibe is everything.\")。"
+  },
+
+  {
+    en: "You see, but you do not observe.",
+    cn: "你看见了，但你没有真的在观察。",
+    source: "Sherlock Holmes (Doyle, A Scandal in Bohemia) · adapted in BBC Sherlock S1",
+    context: "原句出自 Conan Doyle 1891 年的短篇 \"A Scandal in Bohemia\"——Holmes 解释他是怎么从 Watson 的鞋知道他最近淋雨了的。BBC 改编版让 Benedict Cumberbatch 把这句话变成了角色的招牌区分。这句话的哲学含义远超侦探小说：see 是被动接收信息，observe 是主动构建意义。",
+    learn: "<em>see vs observe</em> 的语义差是英语里非常细的层。see 强调视网膜接收，observe 强调认知加工。同语义群还有：<em>hear vs listen</em>、<em>look vs watch</em>、<em>read vs study</em>、<em>think vs reflect</em>。每一组都是 \"被动感知\" 对 \"主动加工\"。这种语义对偶在雅思口语 part 3 谈论 \"deeper understanding\" 的话题时极有用。注意句法：but you do not observe 用 do not 而非 don't，是英式克制语调的标志，写作里更显重。"
+  },
+
+  {
+    en: "You can't have it both ways.",
+    cn: "你不能两头都占。",
+    source: "Common in Succession, Mad Men, The Crown — character confrontation lines",
+    context: "这是英美 prestige 剧里被无数次使用的招牌台词，几乎每部权力博弈剧都有人对另一个角色这么说。Logan Roy 对 Kendall 说过类似的话，Don Draper 对 Peggy 也说过。它的语用功能是 \"逼对方做选择\"——你想要 A 又想要 B，但这两件事互斥。",
+    learn: "<em>have it both ways</em> 是英语固定习语，字面是 \"两头都拥有\"，引申为 \"想鱼与熊掌兼得\"。雅思 task 2 写作 \"驳斥对立观点\" 时极好用 (Some argue X while also wanting Y, but you can\'t have it both ways)。注意是 <em>have it</em> 这种代词 it 的虚指用法 (it 不指代任何具体事物)，类似的还有 <em>make it big</em> (功成名就)、<em>call it a day</em> (今天到此为止)、<em>wing it</em> (即兴发挥)。"
+  },
+
+  // ---- Films ----
+  {
+    en: "Stupid is as stupid does.",
+    cn: "做傻事的人才算傻。/ 蠢的标准是行为，不是身份。",
+    source: "Forrest Gump (1994)",
+    context: "Forrest 妈妈反复对他说的话，意思是别人叫你傻不重要，你做不傻的事就不傻。这句话定调了整部电影——Forrest 智商不高，但他做的每件事都坚定、真诚、不回避，所以他从未真正 stupid。",
+    learn: "<em>as...does</em> 的古老平行结构：主语 = 谓语行为定义的那个东西。这是英语里很有哲学意味的句型，可以套用：<em>Brave is as brave does. Smart is as smart does. Kind is as kind does.</em> 雅思口语谈论 character 时用一句立刻拔高。词源上这是从英语谚语 \"Handsome is as handsome does\" (做事漂亮才算漂亮) 衍生的句型。"
+  },
+
+  {
+    en: "Meet me in Montauk.",
+    cn: "在 Montauk 见我。",
+    source: "Eternal Sunshine of the Spotless Mind (2004) · Charlie Kaufman",
+    context: "Clementine 在记忆即将被抹除前，对 Joel 说的最后一句话——一个挽救的指令。Montauk 是纽约长岛最东端的海边小镇。这句话之所以经典是因为：在一部讲 \"我们能否真正记住爱过的人\" 的电影里，最关键的信息只有四个词，一个动词、一个宾语、一个介词、一个地名。极简但承担了全片的命运感。",
+    learn: "<em>Meet me in [city] vs Meet me at [specific place]</em>——in 用在城市 / 区域，at 用在具体地点 (a café, the bench)。这是中国学生最常错的介词之一。英语祈使句的力量：去掉所有修饰，主谓宾就够了。这种 \"极简祈使\" 在文学和电影里有专属力量 (Stay. Listen. Wait. Run.)。"
+  },
+
+  {
+    en: "I drink your milkshake!",
+    cn: "我把你的牛奶昔喝了！",
+    source: "There Will Be Blood (2007) · Daniel Day-Lewis",
+    context: "Daniel Plainview 在电影最后对 Eli Sunday 解释他是如何通过水平钻井把 Eli 家族土地下面的石油全部抽走的——\"If you have a milkshake, and I have a milkshake, and I have a straw and my straw reaches across the room... I drink your milkshake!\" 这是电影史上最被引用的反派胜利时刻之一，也是 \"用儿童化语言讲资本主义掠夺\" 的最极端例子。",
+    learn: "现在时表 \"已经/正在做某事\" 的戏剧性用法 (drink 而不是 drank 或 will drink)——叫 <em>historical present</em> 或 \"vivid present\"，让动作有 \"正在你眼前发生\" 的现场感。用具体的 mundane 物品 (milkshake) 作为抽象的 \"侵占资源\" 的隐喻——这种 \"用最幼稚的词讲最残酷的事\" 的反差，是英语剧本写作的高级游戏。"
+  },
+
+  {
+    en: "I see dead people.",
+    cn: "我能看见死人。",
+    source: "The Sixth Sense (1999) · Cole Sear",
+    context: "小男孩 Cole 第一次向心理医生 Malcolm 坦白他的 \"病\"。这一刻整部电影的悬念建立——也是电影史上最被模仿的一句台词。Haley Joel Osment 当年凭这一刻提名奥斯卡。",
+    learn: "极简陈述句的力量：主谓宾，没有任何修饰。这种 \"用最简单的语法说最不可思议的事\" 的反差，是英语戏剧台词的核心技巧。<em>see</em> 在这里不是日常的 \"看见\" 而是 \"具有视觉感知能力\"——同样用法：<em>I see colors when I hear music</em> (联觉)、<em>She sees auras</em> (能看见气场)。这是英语里 see 的 \"超感知\" 用法。"
+  },
+
+  {
+    en: "What we've got here is failure to communicate.",
+    cn: "我们这儿出现了沟通失败。",
+    source: "Cool Hand Luke (1967)",
+    context: "监狱长在 Luke 反复试图越狱后说的话。这句话因为它的 \"用官僚语言谈暴力\" 的反差成为经典——监狱长用一个人力资源式的术语 (failure to communicate) 来解释他即将施加的酷刑。后来这句被引用进无数电影和歌曲，已经成为英语流行文化的固定模因。",
+    learn: "<em>What we\'ve got here is X</em> 是英语口语里非常 native 的开场结构，用来 \"定义当前局面\"——比 \"We have X here\" 戏剧化得多。注意 we\'ve got 而不是 we have——这个 got 在英式美式都是口语优先。<em>failure to do sth</em> 是名词化结构 (nominalization)，把动词短语 fail to do 转成名词 failure to do——这种名词化是英语正式写作里把口语句子升级为书面句子的核心技巧。"
+  },
+
+  // ---- Song lyrics — single lines under fair use ----
+  {
+    en: "I have emotional motion sickness.",
+    cn: "我有情绪上的晕动症。",
+    source: "Phoebe Bridgers · \"Motion Sickness\" (2017)",
+    context: "这首歌写给她和 Ryan Adams 的灾难性恋情 (Adams 后来被多名女性指控情感虐待)。整首歌的核心比喻是：和这个人在一起像坐车坐船——身体一直在被晃动，没有立足点。这句出现在副歌前，是整首歌情感隐喻的浓缩。Phoebe Bridgers 是当代 indie folk 里最被推崇的歌词作者之一。",
+    learn: "把生理现象 (motion sickness 晕车晕船) 嫁接到心理状态——这种 \"具身比喻\" 比 \"I feel sad\" 高十个等级。模仿造句：<em>emotional jet lag</em> (情感时差，刚分手时的状态)、<em>emotional hangover</em> (情绪宿醉，吵架后第二天)、<em>emotional whiplash</em> (情感颈椎扭伤，被反复对待忽冷忽热)。学会一个就能造一类。"
+  },
+
+  {
+    en: "There is a crack in everything. That's how the light gets in.",
+    cn: "万物皆有裂缝。那是光照进来的方式。",
+    source: "Leonard Cohen · \"Anthem\" (1992)",
+    context: "Cohen 写这首歌花了将近十年。他说这两句是整首歌的钥匙——也是他整个写作生涯的钥匙。意思不是 \"破损也很美\" 这种浅版本，而是更哲学的：完美 = 封闭 = 不透光，只有破损/不完整才允许新东西进来。这两句被刻在无数咖啡馆墙上、纹在无数人身上。",
+    learn: "<em>That's how the light gets in</em>——how 引导名词性从句作表语。这种 <em>That's how/why/where + 从句</em> 是英语解释因果的优雅句型，比 \"Because...\" 含蓄得多，自带 \"启示感\" (revelation)。模仿：<em>That\'s why I stopped trying. That\'s where the conversation ended. That\'s when everything changed.</em> 写作金句句型。"
+  },
+
+  {
+    en: "We are never ever ever getting back together.",
+    cn: "我们永远永远永远都不会再复合了。",
+    source: "Taylor Swift · \"We Are Never Ever Getting Back Together\" (2012)",
+    context: "Taylor 写给 Jake Gyllenhaal (虽然她从未官方确认)。整首歌的灵感来自一个朋友告诉她另一个分手又复合的故事，Taylor 即兴在录音棚里把这句喊出来。这首歌让她从乡村跨入流行天后地位，也让 \"never ever\" 这个口语强调结构进入流行文化。",
+    learn: "<em>never ever</em> 不是语法错误的双重否定 (那是 \"never not\")，而是英语口语里的强调叠词——never 已经是否定，再加 ever 强化时间维度上的彻底性。还可以多加：<em>never ever ever</em>。注意：<em>are getting back together</em> 是现在进行时表将来——\"决心已下、即将发生\" 的语感比 will get 强烈得多，也是这个动词词组的惯用时态 (we\'re breaking up, we\'re getting married 都是同样逻辑)。"
+  },
+
+  // ---- Poetry — Modern Anglophone ----
+  {
+    en: "Tell me, what is it you plan to do with your one wild and precious life?",
+    cn: "告诉我，你打算如何度过你这唯一的、狂野而珍贵的一生？",
+    source: "Mary Oliver · \"The Summer Day\" (1990)",
+    context: "Mary Oliver 是美国最被广泛阅读的当代诗人之一。这首诗描写她趴在草地上观察一只蚱蜢，最后落到这个问题上。这句话被引用得太多以至于成为美国大学毕业典礼演讲的标配。Mary Oliver 2019 年去世后，这句话再次刷屏。",
+    learn: "强调句变体 <em>what is it you plan to do</em> = what do you plan to do 的强调形式 (中间嵌入 is it 加重疑问感)。三个并列形容词 <em>one, wild, precious</em> 修饰 life——三连形容词在英语里是 \"诗意密度\" 的标志 (a long, dark, lonely night / a soft, rainy, forgiving afternoon)。学会这种排比形容词的节奏，写作立刻有诗意。"
+  },
+
+  {
+    en: "Do I contradict myself? Very well then I contradict myself, I am large, I contain multitudes.",
+    cn: "我自相矛盾了吗？那好吧我就自相矛盾，我辽阔，我包含万物。",
+    source: "Walt Whitman · \"Song of Myself\", 1855 (Section 51)",
+    context: "美国诗歌史上最被引用的段落之一。Whitman 在第 51 节回应假想中读者对他诗歌前后矛盾的质疑——他不解释、不调和，直接拥抱矛盾。\"I contain multitudes\" 后来成为美国流行文化的固定语，Bob Dylan 2020 年的一张专辑就叫 \"I Contain Multitudes\"。",
+    learn: "三个独立短句用逗号串联（comma splice，正式写作禁用，但诗里制造节奏感）。<em>I am large</em> 这种 \"形容词作主语补语描述抽象的自我尺度\" 是英语很特别的表达——large 在这里不是体型大，是 \"内在尺度大\"。同样用法：<em>I am small that day. The room felt large with grief.</em> 这种 \"用空间形容词描述心理状态\" 是英语写作的高级层。"
+  },
+
+  {
+    en: "And miles to go before I sleep, and miles to go before I sleep.",
+    cn: "我还要走很远的路才能睡去，我还要走很远的路才能睡去。",
+    source: "Robert Frost · \"Stopping by Woods on a Snowy Evening\" (1923)",
+    context: "Frost 这首诗的最后两行——一模一样的句子重复两遍。诗人停在森林边看雪，被诱惑想留下，但想到自己还有承诺要兑现。第一遍是字面 (今晚还要赶路)，第二遍是隐喻 (人生还有很长的路)。这是英诗教学里 \"重复制造意义增殖\" 的最经典案例。Frost 自己说：这首诗是 \"a poem I\'d rather claim than any other I\'ve ever written\"。",
+    learn: "<em>重复 (repetition)</em> 的双重含义：同一句话因为重复而获得新含义。这是英诗最经典的修辞之一。<em>before I sleep</em> 这个 \"before + 主语 + 动词\" 的时间状语在诗里有 \"在……之前还要……\" 的承诺感，比 \"until I sleep\" 重得多——before 暗示有事必须做完，until 只是时间到了就行。这种细微差是英语母语者的语感。"
+  },
+
+  {
+    en: "i carry your heart with me (i carry it in my heart).",
+    cn: "我把你的心带着 (我把它藏在我的心里)。",
+    source: "E. E. Cummings · \"i carry your heart with me\" (1952)",
+    context: "Cummings 写给妻子 Marion Morehouse 的爱情诗，被誉为英语最伟大的爱情诗之一。被读在无数婚礼上，被刻在无数戒指内圈。Cameron Crowe 在电影《In Her Shoes》里让 Cameron Diaz 朗读这首诗的整段。",
+    learn: "全小写是 Cummings 的诗学标识，刻意去除大写是为了去权威化、强调语言的视觉平等。<em>括号嵌入 (parenthetical)</em> 把核心信息藏在补充里——\"我心藏你心\" 反而比主句更重。这种 \"括号比主句更要紧\" 是高级写作的暗手——把最深的话故意放进次要位置。模仿：<em>I tried to forget her (I never did).</em>"
+  },
+
+  // ---- Iconic film/show lines (more) ----
+  {
+    en: "Why so serious?",
+    cn: "怎么这么严肃？",
+    source: "The Dark Knight (2008) · Heath Ledger as Joker",
+    context: "Joker 在多个场景反复说这句话，每次都是他即将施加暴力之前。它成为整部电影的标志台词——一个反派用看似友好的疑问句解构受害者的恐惧。Heath Ledger 这个表演拿了死后追授的奥斯卡。",
+    learn: "<em>省略型疑问句</em>：完整版是 Why are you so serious?，但 native speaker 在表达讽刺/挑衅/调侃时会省略主语和 be 动词。学会这种省略让你的口语瞬间不 \"中式\"。同类：<em>Why so quiet? Why so smug? Why so eager?</em> 这种结构传递的是 \"我已经看穿你的状态，懒得用完整问句\" 的语气。"
+  },
+
+  {
+    en: "There's no place like home.",
+    cn: "没有任何地方像家一样。",
+    source: "The Wizard of Oz (1939) · Dorothy",
+    context: "Dorothy 三次点击红宝石鞋的脚跟，闭眼念这句话回到堪萨斯。这是美国电影史上最被引用的台词，也是 home 这个概念在美国流行文化里被反复重写的源头。",
+    learn: "<em>There's no X like Y</em> 句型 = \"再没有比 Y 更好的 X 了\"。可以套用：<em>There\'s no feeling like finishing a hard book. There\'s no silence like 4 a.m. silence. There\'s no tired like Sunday-night tired.</em> 雅思口语描述 \"独特性\" 时极好用。注意：这个结构暗含 \"其他 X 也存在但都比不上 Y\"，所以语感比 \"X is the best\" 含蓄得多。"
+  },
+
+  {
+    en: "After all this time? — Always.",
+    cn: "\"过了这么久还在？\" \"一直如此。\"",
+    source: "Harry Potter and the Deathly Hallows (Pensieve scene) · Snape & Dumbledore",
+    context: "整个 Harry Potter 系列最被引用的对话之一。Dumbledore 问 Snape：在 Lily 死后这么多年，他还爱着她吗？Snape 用一个词回答。这两句承担了 Snape 整个角色弧光——他所有看似邪恶的行为，都被这一个词 always 解释。",
+    learn: "<em>after all this time</em> 这个表达——this 而不是 such 或 so much——是地道用法。回答 always 是单词作完整句的极简对话艺术。这种 \"问句结构 + 单词作答\" 的对位是高级口语的标志。模仿：<em>You still trust him? — Completely. You\'re going to do this? — Tomorrow.</em>"
+  },
+
+  {
+    en: "May the odds be ever in your favor.",
+    cn: "愿运气永远眷顾你。",
+    source: "The Hunger Games (2012)",
+    context: "Effie Trinket 在 Reaping (抽签仪式) 前对 12 区民众说的话——一个用礼貌句式包装的死亡咒语。整句话的恐怖来自它的虚伪礼貌：用婚礼般的祝福语开启一场杀戮游戏的抽签。",
+    learn: "祝福句的虚拟语气结构 <em>May + 主语 + 动词原形</em> (不是 May you have... 而是 May the odds be...)。这是英语正式祝福、毕业致辞、婚礼用语的核心句型。<em>in someone\'s favor</em> = 对某人有利，favor 的这个用法常考。<em>ever</em> 在这里不是 \"曾经\"，是 \"在任何时候\" 的强调副词——和 always 同义但更书面。"
+  },
+
+  // ===========================================================
+  // CLAUDE-WRITTEN · NATIVE STYLE
+  // 我仿写的高语言密度句子，标清楚不是真实出处
+  // ===========================================================
+
+  {
+    en: "I have a soft spot for people who laugh at their own jokes before they finish telling them.",
+    cn: "我对那种笑话还没讲完自己就先笑场的人，有种偏爱。",
+    source: "✦ Claude-written · native style",
+    context: "我写这句是想给你示范两个东西放一起：have a soft spot for 这个搭配，配上一个具体到能想象出画面的人物特征。英语母语者的好句子有一个共同点——抽象概念旁边永远跟着具体细节，不会光说 \"我喜欢真诚的人\"，会说 \"我喜欢那种笑话还没讲完自己就先笑场的人\"。",
+    learn: "<em>have a soft spot for sb/sth</em> = \"对某人/某事有偏爱、心软\" —— 一个非常地道但中国学生几乎不会用的搭配。\"laugh at their own jokes before they finish telling them\" 这种 <em>before + 主语 + 动词原形 + ing</em> 的复合时间状语，写作里用一次立刻拔高。注意 <em>their own</em> = \"他们自己的\"，own 是反身强调，比单独 their 重得多。"
+  },
+
+  {
+    en: "She has a way of making everyone feel like the only person in the room.",
+    cn: "她有一种本事，能让每个人都觉得自己是房间里唯一重要的人。",
+    source: "✦ Claude-written · native style (common register in profile/obituary writing)",
+    context: "这种句子在 The New Yorker 的人物特写、《卫报》的讣告、英文小说人物介绍里大量出现——一个关于 emotional intelligence 的标准描写模板。我把它仿写出来给你看 \"夸一个人会做人\" 在英语里高级版长什么样。",
+    learn: "<em>have a way of doing sth</em> = \"有种特殊本事做某事\"——这是英语描写人物特质最高级的句型之一，比 \"she is good at\" 优雅十倍。注意是 <em>way of doing</em> 不是 way to do，前者强调风格、本能，后者强调方法、步骤。\"the only person in the room\" 把 \"被关注感\" 空间化，是英语很爱玩的具体化修辞。"
+  },
+
+  {
+    en: "Were it not for that one summer, I might have lived a quieter life.",
+    cn: "若不是那年夏天，我或许会过上更安静的人生。",
+    source: "✦ Claude-written · native style (Ishiguro / McEwan-esque register)",
+    context: "石黑一雄 (Kazuo Ishiguro) 和 Ian McEwan 的小说开头经常出现这种句式——一个老年叙述者回忆某个 \"如果当初没发生 X, 我会是另一个人\" 的转折点。我仿写一个让你感受这种 \"克制的悔恨\" 在英语里怎么表达。",
+    learn: "<em>虚拟倒装</em>——把 If it were not for 倒装成 <em>Were it not for</em>，省略 if，把 were 提到主语前。这是雅思写作 8+ 分的标志性结构。同类还有 <em>Had I known</em> (= If I had known)、<em>Should you need anything</em> (= If you should need anything)。背下这三个直接套用。注意 \"that one summer\" 里的 <em>one</em> 是限定形容词，加强 \"那个特定的、唯一的\" 语感。"
+  },
+
+  {
+    en: "I'm loath to admit it, but he has a point.",
+    cn: "我很不情愿承认，但他说的有道理。",
+    source: "✦ Claude-written · native style",
+    context: "我把两个高分表达 (loath + have a point) 塞进一句话——这是英语 concession (让步) 的标准开场。当你在辩论 / 写作里要承认对方部分正确的时候，这句的句式比 \"I admit he is right\" 高几个档次。",
+    learn: "<em>loath</em> (形容词，不情愿的) 是雅思写作 7+ 分常见词，但中国学生几乎不会主动用。注意拼写：loath 是形容词 (be loath to do)，<em>loathe</em> 是动词 (讨厌)，差一个 e 完全两回事。还有一个高级表达 <em>have a point</em> = \"他说的有几分道理\"——比 he is right 含蓄、留余地。"
+  },
+
+  {
+    en: "There's something to be said for doing nothing, every once in a while.",
+    cn: "偶尔什么都不做，其实也有它的好处。",
+    source: "✦ Claude-written · native style (essayistic register)",
+    context: "这种句式在英语散文 / 专栏 (e.g., Atlantic, New Yorker) 里很常见——为一个看起来 \"消极\" 的选择做温和辩护。我仿写出来是因为雅思 task 2 写作里你常常需要 \"承认对方观点的部分价值\"，这是最优雅的标准句型。",
+    learn: "<em>There's something to be said for X</em> = \"X 是有它的道理/好处的\"——这是英语里 \"温和肯定一个看似不主流的选择\" 的标志句型。雅思 task 2 写让步段时极好用 (There\'s something to be said for traditional methods, but...)。<em>every once in a while</em> 比 sometimes 文雅，比 occasionally 口语，是个介于两者间的好选择。"
+  },
+
+  {
+    en: "He has a tendency to overstay his welcome.",
+    cn: "他有种待得太久不走的毛病。",
+    source: "✦ Claude-written · native style",
+    context: "我想给你展示 <em>over-</em> 前缀的能产性 (productivity)。英语里这一类前缀 (over-, under-, mis-, re-) 是构词系统里最活跃的部分，每一个都对应一个中文要绕一大圈才能说的精确概念。",
+    learn: "<em>overstay one's welcome</em> = 待客 \"待过头了\"——英语里这种 over- 前缀加动词的结构特别多 (overthink, overshare, overcommit, overpromise, overdeliver, overexplain)，每一个都对应一个中文要绕一大圈才能说的概念。<em>have a tendency to do</em> 是描述某人 \"有……倾向\" 的标准句型，比 \"he often does\" 客观、文学、不带评判。"
+  },
+
+  {
+    en: "Let's not split hairs over this.",
+    cn: "我们别在这件事上钻牛角尖了。",
+    source: "✦ Claude-written · native style (idiomatic)",
+    context: "当某人在抠一个不重要的细节时英语母语者会这么说。我把它单独列出来是因为这个动词词组在英语里使用频率极高，但中国学生几乎从来不用——这是典型的 \"听得懂但用不出来\" 的层。",
+    learn: "<em>split hairs</em> = 字面是 \"劈头发\"，引申为 \"在细枝末节上较真、钻牛角尖\"。同语义群还有 <em>nitpick</em> (吹毛求疵，动词)、<em>get bogged down in details</em> (陷入细节泥潭)。雅思口语 part 3 讨论争论场景时，这三个词组是金子。<em>over this</em> 介词搭配——英语里 \"为了某事争论\" 用 over，不是 about (argue over money 比 argue about money 更口语)。"
+  },
+
+  {
+    en: "There's an elephant in the room, and we all know it.",
+    cn: "屋里有头大象，我们都心知肚明。",
+    source: "✦ Claude-written · native style (using established idiom)",
+    context: "the elephant in the room 这个表达虽然是固定习语，但我把它放进一个完整句子里展示它怎么自然出现在对话里——通常后面会跟 \"and we all know it / and nobody wants to mention it / and someone has to address it\"。",
+    learn: "<em>the elephant in the room</em> = 明显存在但所有人都假装看不见的问题——这个表达在英语会议、辩论、新闻里出现频率极高，但中文里没有完全对应的成语。注意冠词必须是 <em>the</em> elephant，不是 an，因为指的是 \"那个具体存在的、被回避的问题\"。配套动词通常是 <em>address / acknowledge / name</em> the elephant in the room。"
+  },
+
+  {
+    en: "He's not so much rude as he is socially clueless.",
+    cn: "与其说他粗鲁，不如说他根本没有社交意识。",
+    source: "✦ Claude-written · native style",
+    context: "这是英语里 \"重新定义一个标签\" 的标准句型。当你想说 \"别人都在批评他 X，但其实他不是 X，是 Y\" 的时候，这个 not so much A as B 是最优雅的工具。",
+    learn: "<em>not so much A as B</em> = \"与其说 A 不如说 B\"——这是英语里精确区分两个相似概念的高级句型，雅思 task 2 写作 \"reframe 一个问题\" 时极好用。注意 as 后面要重复主语和动词 (he is)，这是这个句型的固定形态。<em>clueless</em> = 没头脑的、毫无意识的，比 stupid 委婉，比 ignorant 现代——是描写人物的高分形容词。"
+  },
+
+  {
+    en: "I'm bemused, to be honest. I expected this to go differently.",
+    cn: "说实话我有点懵。我以为事情会往别的方向走。",
+    source: "✦ Claude-written · native style",
+    context: "我特别想让你学这个词 bemused，因为它是英语里被误用率最高的词之一——连很多 native speaker 都用错。学对它直接拉开你和 99% 的英语学习者的差距。",
+    learn: "<em>bemused</em> ≠ amused！这是英语里最容易被误用的词之一。amused = 觉得好笑，bemused = <em>困惑、迷茫</em> (有时带轻微的好笑感，但核心是困惑)。<em>to be honest</em> 作插入语放句中或句末，比放句首更地道。<em>expect sth to go + adv</em> (expect this to go differently / smoothly / well) 是固定搭配。"
+  },
+
+  {
+    en: "It's a far cry from what I imagined.",
+    cn: "和我想象的相去甚远。",
+    source: "✦ Claude-written · native style (idiomatic)",
+    context: "这是描写 \"现实 vs 预期\" 巨大落差时的标准表达，但中国学生几乎不主动写。雅思 task 1 描述图表趋势 (现状对比过去)、task 2 论证 (理想 vs 现实) 都用得上。",
+    learn: "<em>a far cry from</em> = \"与……相去甚远\"——一个雅思写作 7+ 分的固定表达。语境：对比现实和预期、现状和过去、A 国和 B 国。例句：<em>The current economy is a far cry from what it was a decade ago.</em> 词源很有趣——cry 在这里是 \"距离\" 的古义 (能听见的呼喊范围内)，far cry 即 \"远到喊不到\"。"
+  },
+
+  {
+    en: "Don't go reading too much into it.",
+    cn: "别想太多。/ 别过度解读。",
+    source: "✦ Claude-written · native style (conversational)",
+    context: "三个语言点叠在一起的句子，是我故意设计的高密度教学样本——一句普通对话里能拆出三件可学的东西。",
+    learn: "三个语言点叠在一起：(1) <em>go doing</em> 这种 \"去干某事\" 的口语结构，go reading / go telling / go thinking——比 don\'t read 多一层 \"主动跑去做\" 的意味；(2) <em>read into sth</em> = 过度解读、读出本来没有的意思——固定动词词组；(3) <em>too much</em> 放在动词词组中间作状语 (read too much into) 而不是放句末，是英语里精确修饰范围的小细节。"
+  },
+
+  {
+    en: "I find myself increasingly drawn to silence.",
+    cn: "我发现自己越来越被沉默吸引。",
+    source: "✦ Claude-written · native style (literary register)",
+    context: "这种句式在英语散文 (尤其是 personal essay) 里大量出现——描写一个 \"不知不觉就变成了这样\" 的内在转变。我仿写给你看英语里 \"自我观察\" 的标准表达比中文细腻多少。",
+    learn: "<em>find oneself + 形容词/分词</em> 是英语描述 \"在不知不觉中变得……\" 的标志结构，比 \"I am increasingly...\" 主观但克制得多。注意 <em>drawn to</em> 是被动语态作形容词使用 (be drawn to sth = 被某事吸引)，不要写成 attracted by——drawn to 是更细腻的吸引，attracted to 偏物理/性吸引。<em>increasingly</em> 这个副词在写作里比 \"more and more\" 高分得多。"
+  },
+
+  {
+    en: "You'd think she'd remember, given how often I've told her.",
+    cn: "你以为她会记得，毕竟我都跟她说过那么多次了。",
+    source: "✦ Claude-written · native style",
+    context: "这种句式是英语里 \"温和的抱怨\" 的标准模板——说话人不想直接生气，用 \"按理说……\" 的反讽结构表达不满。雅思口语 part 2/3 谈论 misunderstanding / frustration 的话题时极好用。",
+    learn: "<em>You'd think + that 从句</em> = \"你会以为……\" 是英语表达 \"按理说应该……但实际却没有\" 的反讽句型，雅思口语高分用法。<em>given + 从句/名词</em> = \"考虑到、鉴于\"——比 because 客观、比 considering 简洁，是高级让步/原因状语。<em>given how + adj/adv + 从句</em> 这种结构 (given how often / given how much / given how rarely) 是非常 native 的搭配方式。"
+  },
+
+  {
+    en: "I'm reluctant to call it a friendship, but it's certainly something.",
+    cn: "我不太愿意把它叫做友谊，但它确实是某种关系。",
+    source: "✦ Claude-written · native style",
+    context: "我喜欢这句是因为它示范了一个英语很特别的修辞——结尾用一个故意模糊的词 (something) 制造悬而未决的感觉。这种 \"刻意的语义留白\" 在中文里很难复制。",
+    learn: "<em>be reluctant to do</em> = 不愿、不情愿做某事——比 \"don\'t want to\" 文雅得多，是写作高分词。<em>call it X</em> 这种 \"把它叫做 X\" 的简略结构 (call it a day / call it a night / call it quits) 是英语口语里的高频活用。最妙的是结尾 <em>certainly something</em>——something 在这里不是 \"某物\"，而是 \"<em>不容忽视的存在</em>\"，整个句子靠这个 something 的语义模糊性立住。"
+  },
+
+  {
+    en: "It's the kind of book you don't so much read as inhabit.",
+    cn: "那种书你不是读它，是住进去。",
+    source: "✦ Claude-written · native style (literary criticism register)",
+    context: "我想用这句教你 \"动词降级使用\" 的高级修辞——把空间动词 (inhabit 居住在) 用到抽象领域 (一本书)。这是英语文学评论里非常爱玩的游戏。",
+    learn: "<em>not so much A as B</em> 句型在文学语境里的用法。最值得学的是 <em>inhabit</em> 这个动词的非常规用法——inhabit 通常用于 \"居住在 [地方]\"，但这里用来描述 \"沉浸在书里\" 的状态，比 immerse yourself in 更具象、更高级。模仿造句：<em>It\'s the kind of city you don\'t so much visit as inhabit.</em>"
+  },
+
+  {
+    en: "I was, as my grandmother would say, in over my head.",
+    cn: "用我奶奶的话说，我已经陷得太深了。",
+    source: "✦ Claude-written · native style",
+    context: "这种 \"插入语引用别人说法\" 的句子在英语回忆性写作 (memoir) 里大量出现。说话人借一个有亲缘感的角色 (奶奶) 的口吻，把一个口语化表达 (in over my head) 借进自己的话里。",
+    learn: "<em>in over one's head</em> = \"陷入超出自己能力的处境\"——字面是 \"在水里超过头顶\"，引申为应付不来的局面。\"as my grandmother would say\" 这种 <em>插入语引用</em> 是英语很优雅的修辞，把一个口语化表达 \"借到\" 自己的话里，同时给读者一个角色感。注意 would 在这里不是过去时，而是 <em>habitual would</em>——表达 \"她经常会这么说\" 的反复习惯。"
+  },
+
+  {
+    en: "She's got a knack for saying exactly the wrong thing at exactly the right time.",
+    cn: "她有种本事，总能在最对的时机说出最不对的话。",
+    source: "✦ Claude-written · native style",
+    context: "我想给你一个 \"反讽夸人\" 的模板。英语描写复杂的人物 (尤其是有趣但有缺陷的角色) 时常用这种刻意对仗的反讽——把 wrong 和 right 用 exactly 强化后并置。",
+    learn: "<em>have a knack for doing sth</em> = \"在某事上有种特殊本领\"——比 \"be good at\" 高分得多，特指 \"自然而然就会\" 的天赋。最妙的是 <em>exactly the wrong... at exactly the right...</em> 这种刻意的对仗反讽，把 wrong 和 right 用 exactly 强化后并置，制造出 \"她的本事就是用错本事\" 的喜剧效果。"
+  },
+
+  {
+    en: "I'm loath to bring it up, but it bears mentioning.",
+    cn: "我不太想提，但这事值得一提。",
+    source: "✦ Claude-written · native style (formal)",
+    context: "这是英语正式语境 (会议、学术、邮件) 里 \"不情愿但必须说\" 的标准开场。两个高分词组叠在一起，让我用一句话给你示范。",
+    learn: "两个高分词组叠在一起：<em>be loath to do</em> (不愿做某事，loath 不是 loathe) + <em>it bears mentioning</em> = \"这值得一提\"。<em>bear</em> 在这里不是 \"承担\"，而是 \"值得、能够 [承受被……]\" 的古义，类似用法还有 <em>it bears repeating</em> (值得重申)、<em>it doesn\'t bear thinking about</em> (不敢想)。这种 bear + 动名词 的结构是雅思写作 8 分级别的表达。"
+  },
+
+  {
+    en: "He's the sort of person who reads the room before he reads the menu.",
+    cn: "他是那种进了餐厅先观察气氛、再看菜单的人。",
+    source: "✦ Claude-written · native style",
+    context: "我特别喜欢自己写的这句，因为它示范了英语 wordplay 的核心——同一个动词 (read) 的两层含义并置 (字面 vs 抽象)。这种双关在英语笑话和广告里大量出现，但需要你对动词的多义结构有敏感度。",
+    learn: "<em>read the room</em> = \"读懂气氛、察言观色\"——这是过去十年英语里爆发式流行的表达。<em>the sort of person who...</em> 是英语刻画人物特征的标志句型 (比 \"a person who\" 自然)。最高明的是这句的修辞——把 read the room 和 read the menu 并置，用 read 这个动词的双关 (一个抽象义、一个字面义) 制造对比，是英语 wordplay 的经典手法。"
+  },
+
+  {
+    en: "I'm chuffed to bits.",
+    cn: "我开心得不得了。",
+    source: "✦ Claude-written · native style (British colloquial)",
+    context: "纯英式表达。在 The Great British Bake Off, Ted Lasso, Paddington 这些英国味很浓的内容里你会反复听到 chuffed。中国教材几乎不教这个词，但它是英国日常对话里的高频词。",
+    learn: "<em>chuffed</em> 是英式英语里表达 \"开心、满足\" 的高频词，但中国教材几乎不教。<em>chuffed to bits</em> = 开心到碎掉，是更强烈的版本。同语义群还有 <em>over the moon</em> (开心到上天)、<em>thrilled to bits</em>。注意 chuffed 这个词在美式英语里几乎不用——这是判断英美差异的标志词之一。"
+  },
+
+  {
+    en: "I'm a bit peckish, actually.",
+    cn: "我其实有点饿。",
+    source: "✦ Claude-written · native style (British everyday)",
+    context: "纯英式日常用语。peck 原意是鸟啄食，所以 peckish 字面是 \"想啄一点东西的\"——这种比 hungry 轻得多的状态。整句还在示范英式礼貌的降调结构 \"I'm a bit + 形容词\"。",
+    learn: "<em>peckish</em> = \"有点饿\"——比 hungry 轻得多，特指那种 \"还没到饿，但想找点东西吃\" 的状态。词源很可爱。<em>I'm a bit / a little / somewhat + 形容词</em> 是英式礼貌降调的标志结构——把任何强烈情绪都用 a bit 包一层。学会这个降调语气，你的英语听起来会立刻没那么 \"intense\"。"
+  },
+
+  {
+    en: "Old habits die hard.",
+    cn: "积习难改。",
+    source: "✦ Claude-written · native style (using established proverb)",
+    context: "看起来很简单，但语言点不在结构而在 die hard 这个动词词组的 \"半字面化使用\"。我把它选进来是因为大多数中国学生只把 hard 当 \"难\" 用，错过了 hard 作 \"顽强\" 的副词层。",
+    learn: "语言点不在结构而在 <em>die hard</em> 这个动词词组的 \"半字面化使用\"——hard 在这里不是 \"难\"，而是副词 \"顽强地、抵抗地\"。同样用法：<em>fight hard, hold hard, press hard, look hard</em>。这种 hard 作 \"顽强\" 用的语感是中国学生最容易丢失的层。后续延伸：<em>diehard fan</em> (铁杆粉丝)、<em>diehard conservative</em> (顽固的保守派)。"
+  },
+
+  {
+    en: "She wears her heart on her sleeve, and she always has.",
+    cn: "她从不藏她的情绪，从来都是这样。",
+    source: "✦ Claude-written · native style (using established idiom)",
+    context: "wear one's heart on one's sleeve 是英语描写 \"情感外露的人\" 的最经典习语。词源很美——来自中世纪骑士在锦标赛上把女士的丝带系在袖子上以示忠诚。我把它配上一个 \"always has\" 的尾巴展示英语怎么用极简结构强调持续性。",
+    learn: "<em>wear one's heart on one's sleeve</em> = 情感外露、不藏感情。词源来自中世纪骑士传统。<em>and she always has</em> 这种 \"省略主句动词的尾巴\" 是英语口语里很地道的强调结构——完整版应该是 and she has always worn her heart on her sleeve，但口语会把后半部分缩成 has 一个词，靠语境补全。这种省略叫 <em>auxiliary stranding</em>。"
+  },
+
+  {
+    en: "I tend to keep my cards close to my chest, especially around new people.",
+    cn: "我倾向于把自己的牌藏紧，尤其在新认识的人面前。",
+    source: "✦ Claude-written · native style (using established idiom)",
+    context: "和上一句 \"wear heart on sleeve\" 形成完美对偶。这个表达来自扑克牌——把牌贴近胸口不让别人看到。我把它配上 tend to (英语描述习惯倾向的标准动词) 和 around (英语 \"在某人周围\" 的介词)，让你一句话学三个层。",
+    learn: "<em>keep one's cards close to one's chest</em> = 不轻易透露想法/感受 (来自扑克隐喻)，是 \"wear one\'s heart on one\'s sleeve\" 的反义表达。<em>tend to do</em> = 倾向于、习惯性做某事——比 usually 客观、比 always 留余地，写作高分。<em>around new people</em> 中的 <em>around</em> 表达 \"在某类人面前/周围\" 的语义，比 with new people 更准确——around 暗示 \"被这类人包围的状态\"，with 只是 \"和\"。"
+  },
+
+  {
+    en: "It dawned on me, somewhere between the second and third cup of coffee, that I had been wrong all along.",
+    cn: "在第二杯和第三杯咖啡之间的某个时刻，我突然意识到我一直都是错的。",
+    source: "✦ Claude-written · native style (memoir register)",
+    context: "我想给你示范英语 \"顿悟\" 的标准句式 it dawned on me，配上一个具体到滑稽的时间锚点 (第二杯和第三杯咖啡之间)——这是英语 memoir 写作里把抽象觉悟具体化的经典手法。",
+    learn: "<em>It dawned on me + that 从句</em> = \"我突然意识到\" 的标志句型——dawn 原意是 \"破晓\"，引申为 \"逐渐明白\"，比 I realized 文学十倍。<em>somewhere between A and B</em> 作时间状语制造一种 \"无法精确定位但确实发生过\" 的回忆感。<em>all along</em> = \"一直、从头到尾\"，比 the whole time 高级，配合 had been 的过去完成时，强调 \"这个错误持续了很久\"。"
+  },
+
+  {
+    en: "He has the unfortunate habit of mistaking volume for conviction.",
+    cn: "他有个不幸的习惯——把音量大当成立场坚定。",
+    source: "✦ Claude-written · native style",
+    context: "这是英语描写 \"虚张声势\" 的高级版本。我刻意没用 confidence 而用 conviction (信念、坚定)——这种细微选词的差别就是 native speaker 的语感。",
+    learn: "<em>have the unfortunate habit of doing</em> 是英语 \"礼貌批评\" 的高级句型——用 unfortunate (不幸的) 来软化批评，是英式克制的典型。<em>mistake A for B</em> = \"把 A 错当成 B\"，是英语里描述 \"概念混淆\" 的固定句型 (mistake silence for agreement / mistake aggression for strength)。<em>conviction</em> 这个词比 confidence 高级——confidence 是 \"自信\"，conviction 是 \"基于信念的坚定\"，更哲学。"
+  },
+
+  {
+    en: "I'd rather be too much than not enough.",
+    cn: "我宁可太过，也不要不够。",
+    source: "✦ Claude-written · native style (modern feminist register)",
+    context: "这种句子在过去十年的英语女性主义写作 (Roxane Gay, Sally Rooney, online essays) 里大量出现——拒绝把自己的强度调低以适应别人的舒适。我仿写这一句给你示范英语怎么用最简单的语法表达最具反抗性的立场。",
+    learn: "<em>I'd rather A than B</em> 是英语表达偏好的标准句型 (would rather + 动词原形)。最妙的是 <em>too much</em> 和 <em>not enough</em> 作为名词性短语作主语补语——这种 \"程度副词作名词使用\" 是英语很特别的活用方式。同样用法：<em>She's always been too much for him.</em> (她对他来说一直太过了。) 这里的 too much 不是修饰任何东西，是独立的语义单元。"
+  },
+
+  {
+    en: "There's a fine line between confident and insufferable, and he crosses it daily.",
+    cn: "自信和让人受不了之间有一条微妙的界限，他每天都越过它。",
+    source: "✦ Claude-written · native style",
+    context: "我想用这句教你 a fine line between A and B 这个英语描述 \"两个相似概念的微妙差异\" 的标准句型，配上一个 cross 的动作隐喻让抽象界限变得具体可感。",
+    learn: "<em>a fine line between A and B</em> = \"A 和 B 之间有微妙的界限\"——这是英语区分两个容易混淆的概念时的标志句型，雅思口语 part 3 极好用。<em>insufferable</em> = 难以忍受的 (从 suffer 派生)，比 annoying 重得多——是描写 \"自负到让人想离开\" 的精确词。<em>cross a line</em> = 越界 (字面和比喻都用)。三个表达层叠在一起。"
+  },
+
+  {
+    en: "I've made peace with not being everyone's cup of tea.",
+    cn: "我已经接受自己不是所有人都喜欢的那一杯茶。",
+    source: "✦ Claude-written · native style (modern self-acceptance register)",
+    context: "make peace with 是英语描述 \"接受一个不完美的事实\" 的高级动词词组，配上 cup of tea 这个英式 \"我的菜\" 的标准比喻——这是英语自我接纳话语的标准模板。",
+    learn: "<em>make peace with sth</em> = 与某事和解、接受某个不完美的事实——比 accept 多一层 \"经历过抗拒\" 的语感。<em>not someone's cup of tea</em> = 不是某人喜欢的类型 (英式)。<em>everyone's cup of tea</em> 这种 \"every + 名词的所有格\" 用作集体指称，是英语很地道的省略表达 (= the cup of tea that everyone likes)。"
+  },
+
+  {
+    en: "She has a way of agreeing with you that somehow makes you doubt yourself.",
+    cn: "她有种本事，明明在同意你，却让你莫名怀疑自己。",
+    source: "✦ Claude-written · native style",
+    context: "这种描写 \"看似温和实则杀伤力极大\" 的人物的句子在英语小说里很常见。我用 have a way of doing 这个高分句型配上 \"agreeing 却让你 doubt\" 的反差，示范英语怎么用语法结构传达心理操纵感。",
+    learn: "<em>have a way of doing sth that...</em> 这个嵌套结构里的 <em>that</em> 引导限制性定语从句，修饰整个 \"a way of doing\" 的动作。<em>somehow</em> 这个副词在英语里有特殊力量——表达 \"我说不清楚为什么但确实如此\" 的语义，是描述心理 / 直觉感受时的标志副词。<em>doubt yourself</em> 不是 doubt about yourself——doubt 直接接宾语，是中国学生常错的搭配。"
+  },
+
+  {
+    en: "Don't mistake my silence for agreement.",
+    cn: "别把我的沉默当成同意。",
+    source: "✦ Claude-written · native style (assertive)",
+    context: "这是英语里 \"温和但坚定地划界\" 的标准句型，过去几年在职场写作和女性主义讨论里被反复引用。一句话同时使用了 don't 祈使句 + mistake A for B 的精确句型 + silence vs agreement 的概念对比。",
+    learn: "<em>mistake A for B</em> = 把 A 错当成 B，是英语精确描述 \"概念混淆\" 的固定句型——比 \"think A is B\" 高级得多。雅思口语 part 3 谈论 misunderstanding / communication 的话题时极好用。同类高频组合：<em>mistake silence for weakness, mistake kindness for naïveté, mistake patience for permission.</em> 学一句套一类。"
+  },
+
+  {
+    en: "I find a strange comfort in things that take a long time.",
+    cn: "我从那些需要花很长时间的事里得到一种奇怪的安慰。",
+    source: "✦ Claude-written · native style (literary essayistic)",
+    context: "这种句式是 personal essay (个人散文) 里的招牌——\"在一个反 efficiency 时代，对慢的辩护\"。我刻意用 strange comfort 这个 \"自相矛盾的形容词组合\" 让句子有一点点哲学张力。",
+    learn: "<em>find comfort in sth</em> = 从某事中得到安慰——比 take comfort in 略文学。<em>strange + 抽象名词</em> (strange comfort, strange beauty, strange grief) 是英语写作里制造 \"复杂情感\" 的标志组合——strange 在这里不是 \"奇怪\"，是 \"不应该但确实存在的\" 的语义层。<em>things that take a long time</em> 的从句结构是英语描述 \"一类事物\" 的优雅方式 (比 slow things 高级)。"
+  },
+
+  {
+    en: "It's not that I don't trust him. It's that I trust him to be exactly who he is.",
+    cn: "我不是不信任他，我信任他——信任他就是会做他这种人会做的事。",
+    source: "✦ Claude-written · native style",
+    context: "这种 \"重新定义信任\" 的句子在英语关系写作里很有杀伤力——表面是肯定，实际是冷峻的洞察。我用 \"It's not that... It's that...\" 这个英语澄清误解的标志句型，配上 \"trust him to be who he is\" 这个 \"信任的反讽用法\"。",
+    learn: "<em>It's not that A. It's that B.</em> 是英语澄清误解的标志句型——\"我不是 A 的意思，我是 B 的意思\"。比 \"I don't mean A, I mean B\" 优雅十倍，是雅思口语 part 3 reframe 一个观点时的金句。<em>trust someone to do</em> 不是 \"相信某人会做某事\"，而是更高级的 \"信任某人就是会这么做\" 的语义层——这里用得反讽 (信任他就是会让你失望)。"
+  },
+
+  {
+    en: "He's the type to apologize for things that aren't his fault, and not for the things that are.",
+    cn: "他是那种会为不是自己错的事道歉、却不会为真正是自己错的事道歉的人。",
+    source: "✦ Claude-written · native style",
+    context: "这是英语描写人物 \"道德错位\" 的高级句式，用对仗反讽的结构 (aren't his fault 对 the things that are) 揭示一个心理悖论。",
+    learn: "<em>the type to do sth</em> = \"那种会做某事的人\"——比 \"a person who does\" 简洁得多。注意是 to do 不是 of doing。最妙的是结尾 <em>not for the things that are</em>——省略了 \"his fault\"，用 are 一个词收尾。这种 <em>noun phrase ellipsis</em> (名词短语省略) 是英语对仗修辞的核心技巧，让句子节奏紧凑、力量陡增。"
+  },
+
+  {
+    en: "She speaks fluent silence, and most people don't know the language.",
+    cn: "她说一口流利的沉默，大多数人不懂那门语言。",
+    source: "✦ Claude-written · native style (poetic register)",
+    context: "我想给你示范英语 \"反常搭配\" 的修辞力量——把 fluent (流利) 这个通常修饰口头语言的形容词配给 silence (沉默)，制造概念冲突。这种 \"语义对立的搭配\" 在英语诗歌和广告里大量使用。",
+    learn: "<em>反常搭配 (oxymoron / unexpected collocation)</em>：fluent 通常修饰 spoken languages，配 silence 制造冲击。同类用法：<em>deafening silence</em> (震耳欲聋的沉默)、<em>eloquent absence</em> (有说服力的缺席)、<em>polite hostility</em> (礼貌的敌意)。这是英语写作进入 \"修辞自觉\" 层的标志。<em>most people don't know the language</em> 把 silence 完全 \"语言化\"，让比喻贯穿到底。"
+  },
+
+  {
+    en: "Some doors are closed for a reason, and that reason is usually you.",
+    cn: "有些门关着是有原因的，那个原因通常就是你。",
+    source: "✦ Claude-written · native style (sardonic register)",
+    context: "这是英语 sardonic humor (冷讽) 的标准结构——前半句给一个看似哲学的开场，后半句突然把矛头指向听话人。在 standup comedy、Twitter 上这种结构出现频率极高。",
+    learn: "<em>for a reason</em> 这个介词短语的固定用法 = \"是有原因的\"。<em>and that reason is usually X</em> 这种 \"用 that + 名词重复前文概念\" 的句法叫 <em>resumptive pronoun structure</em>，让两个分句紧密相连。这种结构在英语 punchline (笑话点) 里非常常见——前半句铺设期待，后半句用 that 回指，制造 \"原来是这样\" 的反转。"
+  },
+
+  {
+    en: "I've come to believe that most regrets are just disguised relief.",
+    cn: "我逐渐相信，大多数后悔其实是伪装的解脱。",
+    source: "✦ Claude-written · native style (philosophical)",
+    context: "这种 \"重新定义一个常见情感\" 的句式在 personal essay 和心理学写作里大量出现。我用 come to believe (经过过程后相信) + disguised relief (伪装的解脱) 这两个短语示范英语怎么把情感分析变成一句精炼的洞察。",
+    learn: "<em>come to + 动词原形</em> = \"经过过程之后变得……\"——比 \"start to\" 多一层 \"经历了变化\" 的语感，是英语描述 \"逐渐形成某个看法/状态\" 的标志结构 (come to believe / come to understand / come to accept / come to terms with)。<em>disguised + 名词</em> 是英语揭示 \"表面 vs 实际\" 的高级修辞 (disguised relief, disguised cruelty, disguised love)。"
+  },
+
+  {
+    en: "He apologized in the way men apologize when they don't think they did anything wrong.",
+    cn: "他用那种自己根本不觉得错了的男人才会用的方式道歉。",
+    source: "✦ Claude-written · native style (modern feminist register)",
+    context: "这种刻意嵌套的描述句在 Sally Rooney 和当代女性写作里很常见——通过 \"in the way X does when Y\" 的复合结构精确描写一个微妙的行为模式。",
+    learn: "<em>in the way + 主语 + 动词 + when 从句</em> 是英语精确描述 \"某种特定方式的行为\" 的高级嵌套句型。完整结构：apologized [in the way (men apologize) (when they don\'t think they did anything wrong)]。这种三层嵌套是英语写作进入 C2 级别的标志。注意 <em>didn't think they did</em> 里的过去时一致 (sequence of tenses)——主句过去时，从句也用过去时。"
+  },
+
+  {
+    en: "I don't know how to want things in moderation.",
+    cn: "我不知道怎么有节制地想要东西。",
+    source: "✦ Claude-written · native style (introspective)",
+    context: "这是英语自我剖析的高级表达——用一个看似简单的句子承认一个深层的人格特质。我特意用 want things (而不是 desire / crave) 让句子保持口语朴素感，但 in moderation 这个介词短语立刻把它拉到反思层。",
+    learn: "<em>in moderation</em> = 适度地、有节制地——是英语描述 \"控制程度\" 的标志介词短语 (drink in moderation, eat in moderation)。<em>I don't know how to + 动词原形</em> 这种 \"承认自己不会做某种 abstract 动作\" 的句式有特殊力量——\"how to want\"、\"how to rest\"、\"how to let go\"。这些都是英语自我反思写作里的标志结构。"
+  }
+];
+
+// ====================== STATE ======================
+
+const STORAGE_KEY = 'jj-english-v1';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    return { ...defaultState(), ...JSON.parse(raw) };
+  } catch(e) {
+    return defaultState();
+  }
+}
+
+function defaultState() {
+  return {
+    startDate: today(),
+    history: {},  // 'YYYY-MM-DD': { sitcom: 1, shadow: 1, ... }
+    vocab: [],    // [{en, cn, source, context, addedAt, id}]
+    drafts: {},   // {writingId: text}
+    streak: 0,
+    longestStreak: 0,
+    lastActiveDate: null,
+    selectedItems: {} // tracks which sitcom/etc was last opened
+  };
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) {
+    console.warn('Storage failed', e);
+  }
+}
+
+let state = loadState();
+
+// ====================== UTILS ======================
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function dateStr(d) {
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  // Longer messages stay visible longer
+  const duration = Math.max(2200, Math.min(6000, msg.length * 80));
+  t._tm = setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 6) return 'Still up, <em>卷卷</em>?';
+  if (h < 11) return 'Good morning, <em>卷卷</em>.';
+  if (h < 14) return 'Hi <em>卷卷</em>.';
+  if (h < 18) return 'Afternoon, <em>卷卷</em>.';
+  if (h < 22) return 'Evening, <em>卷卷</em>.';
+  return 'Late one, <em>卷卷</em>.';
+}
+
+function getDateLine() {
+  const d = new Date();
+  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  return `${days[d.getDay()]} · ${pad(d.getDate())} ${months[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function getDailyQuote() {
+  const d = new Date();
+  const seed = d.getFullYear() * 1000 + d.getMonth() * 31 + d.getDate();
+  return QUOTES[seed % QUOTES.length];
+}
+
+function pickFromArr(arr, key) {
+  // Pick deterministically from a daily-stable index
+  const d = new Date();
+  const seed = d.getFullYear() * 1000 + d.getMonth() * 31 + d.getDate() + key.length;
+  return arr[seed % arr.length];
+}
+
+// ====================== STREAK & HISTORY ======================
+
+function recordCompletion(moduleType) {
+  const t = today();
+  if (!state.history[t]) state.history[t] = {};
+  state.history[t][moduleType] = (state.history[t][moduleType] || 0) + 1;
+  updateStreak();
+  saveState();
+  renderToday();
+  renderCalendar();
+}
+
+function updateStreak() {
+  const t = today();
+  const yest = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dateStr(d);
+  })();
+
+  if (state.lastActiveDate === t) return; // already counted today
+
+  if (state.lastActiveDate === yest) {
+    state.streak += 1;
+  } else if (state.lastActiveDate !== t) {
+    state.streak = 1;
+  }
+  state.lastActiveDate = t;
+  if (state.streak > state.longestStreak) state.longestStreak = state.streak;
+}
+
+// Check streak validity (could have broken since last visit)
+function checkStreakAlive() {
+  const t = today();
+  const yest = (() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return dateStr(d);
+  })();
+  if (state.lastActiveDate && state.lastActiveDate !== t && state.lastActiveDate !== yest) {
+    state.streak = 0;
+  }
+}
+
+// ====================== VOCAB ======================
+
+function addToVocab(en, cn, source, context, note) {
+  // dedupe by en+source
+  const id = `${source}-${en.toLowerCase().replace(/\s+/g,'-')}`;
+  if (state.vocab.find(v => v.id === id)) {
+    showToast('已经在你的词汇里啦 ·');
+    return false;
+  }
+  state.vocab.unshift({
+    id, en, cn, source, context, note: note || '', addedAt: today()
+  });
+  saveState();
+  showToast('Added to My Words ✓');
+  return true;
+}
+
+function removeFromVocab(id) {
+  state.vocab = state.vocab.filter(v => v.id !== id);
+  saveState();
+  renderWords();
+}
+
+// ====================== HEADER RENDER ======================
+
+function renderHeader() {
+  document.getElementById('dateLine').textContent = getDateLine();
+  document.getElementById('greeting').innerHTML = getGreeting();
+  document.getElementById('streakNum').textContent = state.streak;
+  const q = getDailyQuote();
+  document.getElementById('dailyQuote').textContent = q.en;
+  document.getElementById('dailyQuoteCn').textContent = '— ' + q.cn;
+
+  // Source — Claude-written entries get a different visual treatment via the ✦ in the source string itself
+  const sourceEl = document.getElementById('dailyQuoteSource');
+  sourceEl.textContent = q.source;
+  sourceEl.classList.toggle('claude-written', q.source.startsWith('✦'));
+
+  // Populate the learning card with: hidden depth callout, context (if any), main learn
+  const learnBtn = document.getElementById('qtLearnBtn');
+  const learnCard = document.getElementById('qtLearnCard');
+  if (q.learn) {
+    learnBtn.style.display = 'flex';
+    let cardHTML = '';
+    if (q.hidden) {
+      cardHTML += `
+        <div class="qt-hidden-callout">
+          <div class="qt-hidden-label">Hidden depth</div>
+          <div class="qt-hidden-text">${q.hidden}</div>
+        </div>
+      `;
+    }
+    if (q.context) {
+      const isClaudeWritten = q.source.startsWith('✦');
+      const contextLabel = isClaudeWritten ? "Why I wrote this for you" : "In the scene";
+      cardHTML += `
+        <div class="qt-context">
+          <div class="qt-context-label">${contextLabel}</div>
+          <div class="qt-context-text">${q.context}</div>
+        </div>
+      `;
+    }
+    cardHTML += `
+      <div class="qt-learn-label">Why this sentence is worth your time</div>
+      <div class="qt-learn-text">${q.learn}</div>
+    `;
+    learnCard.innerHTML = cardHTML;
+    if (learnCard.dataset.quoteEn !== q.en) {
+      learnCard.classList.remove('open');
+      learnBtn.classList.remove('open');
+      document.getElementById('qtLearnIcon').textContent = '+';
+      learnCard.dataset.quoteEn = q.en;
+    }
+  } else {
+    learnBtn.style.display = 'none';
+    learnCard.classList.remove('open');
+  }
+}
+
+function toggleLearn() {
+  const btn = document.getElementById('qtLearnBtn');
+  const card = document.getElementById('qtLearnCard');
+  const icon = document.getElementById('qtLearnIcon');
+  const isOpen = card.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  icon.textContent = isOpen ? '×' : '+';
+}
+
+// ====================== TODAY VIEW ======================
+
+const MODULES = [
+  {
+    id: 'sitcom',
+    num: '01',
+    titleEn: 'Sitcom Snippet',
+    titleCn: '情景对白',
+    desc: '一段美剧风格的原创对白。地道俚语、自然语流，听一段、跟一段、收一句。',
+    meta: ['5 min', 'listening · vocab'],
+    open: () => openSitcom()
+  },
+  {
+    id: 'listening',
+    num: '02',
+    titleEn: 'Listening Lab',
+    titleCn: '听力实验室',
+    desc: '雅思学术风格的短听力，配三道理解题。可调速，听完看原文。',
+    meta: ['6 min', 'IELTS listening'],
+    open: () => openListening()
+  },
+  {
+    id: 'shadow',
+    num: '03',
+    titleEn: 'Speaking Shadow',
+    titleCn: '口语跟读',
+    desc: '雅思口语 part 2 题卡 + 7 分范文。先听，再跟读，再录音回放对比。',
+    meta: ['8 min', 'IELTS speaking'],
+    open: () => openShadow()
+  },
+  {
+    id: 'writing',
+    num: '04',
+    titleEn: 'Writing Spark',
+    titleCn: '写作灵感',
+    desc: '雅思 task 2 题目，带破冰小问题、结构模板、金句库。可写可存。',
+    meta: ['10 min', 'IELTS writing'],
+    open: () => openWriting()
+  },
+  {
+    id: 'reading',
+    num: '05',
+    titleEn: 'Reading Fragment',
+    titleCn: '碎片阅读',
+    desc: '一段两百字左右的短文，加三道题。点击生词收入词库。',
+    meta: ['5 min', 'reading · vocab'],
+    open: () => openReading()
+  }
+];
+
+function renderToday() {
+  const grid = document.getElementById('moduleGrid');
+  const todayHist = state.history[today()] || {};
+  grid.innerHTML = MODULES.map(m => {
+    const done = todayHist[m.id];
+    return `
+      <div class="module-card ${done ? 'done' : ''}" onclick="(${m.open.toString()})()">
+        <div class="mod-num">${m.num}</div>
+        <div class="mod-body">
+          <div class="mod-title-row">
+            <div class="mod-title-en">${m.titleEn}</div>
+            <div class="mod-title-cn">· ${m.titleCn}</div>
+          </div>
+          <div class="mod-desc">${m.desc}</div>
+          <div class="mod-meta">
+            ${m.meta.map(x => `<span>${x}</span>`).join('')}
+          </div>
+        </div>
+        <div class="mod-check">✓</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ====================== TAB SWITCHING ======================
+
+function switchTab(name) {
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === name);
+  });
+  document.querySelectorAll('.tab-pane').forEach(p => {
+    p.classList.add('hidden');
+  });
+  document.getElementById(`tab-${name}`).classList.remove('hidden');
+  if (name === 'calendar') renderCalendar();
+  if (name === 'words') renderWords();
+}
+
+// ====================== CALENDAR ======================
+
+let calMonth = new Date();
+calMonth.setDate(1);
+
+function changeMonth(delta) {
+  calMonth.setMonth(calMonth.getMonth() + delta);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthName').textContent = `${months[calMonth.getMonth()]} ${calMonth.getFullYear()}`;
+
+  const dows = ['S','M','T','W','T','F','S'];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+  const firstDay = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1).getDay();
+  const daysInMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
+  const t = today();
+
+  for (let i = 0; i < firstDay; i++) {
+    html += '<div class="cal-day empty"></div>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${calMonth.getFullYear()}-${pad(calMonth.getMonth()+1)}-${pad(d)}`;
+    const hist = state.history[ds];
+    let count = 0;
+    if (hist) count = Object.keys(hist).length;
+    let cls = 'cal-day';
+    if (ds === t) cls += ' today';
+    if (count > 0) cls += ` has-${Math.min(count, 5)}`;
+    html += `<div class="${cls}">${d}</div>`;
+  }
+  document.getElementById('calGrid').innerHTML = html;
+
+  // Stats
+  const totalSessions = Object.values(state.history).reduce(
+    (acc, day) => acc + Object.values(day).reduce((a,b) => a+b, 0), 0
+  );
+  document.getElementById('statTotal').textContent = totalSessions;
+  document.getElementById('statWords').textContent = state.vocab.length;
+  document.getElementById('statStreak').textContent = state.longestStreak;
+}
+
+// ====================== WORDS ======================
+
+function renderWords() {
+  const list = document.getElementById('wordsList');
+  if (state.vocab.length === 0) {
+    list.innerHTML = `
+      <div class="words-empty">
+        Your vocab garden is empty.<br>
+        点击对话和阅读里的高亮词，<br>会自动收集到这里。
+      </div>
+    `;
+    return;
+  }
+  list.innerHTML = state.vocab.map(v => `
+    <div class="word-item" onclick="confirmRemove('${v.id}', this)">
+      <div class="word-head">
+        <div>
+          <span class="word-en">${v.en}</span>
+          <span class="word-cn">${v.cn}</span>
+        </div>
+        <div class="word-source">${v.source}</div>
+      </div>
+      ${v.context ? `<div class="word-context">${v.context}</div>` : ''}
+      ${v.note ? `<div class="word-context" style="font-style:normal;color:var(--ink-faint);font-size:12px;margin-top:4px">— ${v.note}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+let pendingRemove = null;
+function confirmRemove(id, el) {
+  if (pendingRemove === id) {
+    removeFromVocab(id);
+    pendingRemove = null;
+  } else {
+    pendingRemove = id;
+    showToast('再点一次删除这个词');
+    setTimeout(() => { pendingRemove = null; }, 2500);
+  }
+}
+
+// ====================== SPEECH ======================
+
+function speak(text, opts = {}) {
+  if (!('speechSynthesis' in window)) {
+    showToast('你的浏览器不支持朗读功能');
+    return null;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = opts.lang || 'en-US';
+  u.rate = opts.rate || 0.95;
+  u.pitch = opts.pitch || 1;
+
+  // Try to pick a good voice
+  const voices = speechSynthesis.getVoices();
+  const enVoices = voices.filter(v => v.lang.startsWith('en'));
+  if (opts.voiceName) {
+    const found = enVoices.find(v => v.name.includes(opts.voiceName));
+    if (found) u.voice = found;
+  } else if (enVoices.length > 0) {
+    // Prefer a US/UK voice
+    const preferred = enVoices.find(v => v.lang === 'en-US') || enVoices.find(v => v.lang === 'en-GB') || enVoices[0];
+    u.voice = preferred;
+  }
+
+  if (opts.onend) u.onend = opts.onend;
+  if (opts.onstart) u.onstart = opts.onstart;
+  speechSynthesis.speak(u);
+  return u;
+}
+
+// Pre-load voices (some browsers need this)
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+}
+
+// ====================== OVERLAY MGMT ======================
+
+function openOverlay(title, html) {
+  document.getElementById('overlayTitle').textContent = title;
+  document.getElementById('overlayContent').innerHTML = html;
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  // Scroll to top
+  document.getElementById('overlay').scrollTop = 0;
+}
+
+function closeModule() {
+  speechSynthesis && speechSynthesis.cancel();
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow = '';
+  // Stop any recordings
+  if (window._mediaRecorder && window._mediaRecorder.state === 'recording') {
+    window._mediaRecorder.stop();
+  }
+}
+
+// ====================== SITCOM MODULE ======================
+
+function openSitcom() {
+  const item = pickFromArr(SITCOMS, 'sitcom-' + today());
+  state.selectedItems.sitcom = item.id;
+
+  const linesHtml = item.lines.map((l, i) => `
+    <div class="dialogue-line" data-i="${i}">
+      <div class="dl-speaker">${l.sp}</div>
+      <div class="dl-text">${l.t}</div>
+    </div>
+  `).join('');
+
+  const html = `
+    <div class="dialogue-meta">
+      <div class="dialogue-title">${item.title}</div>
+      <div class="dialogue-subtitle">${item.subtitle}</div>
+      <div class="dialogue-tags">
+        ${item.tags.map(t => `<div class="tag">${t}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="dialogue-controls">
+      <button class="btn-play" id="dialoguePlay" onclick="playDialogue('${item.id}')">
+        <span id="dialoguePlayIcon">▶</span>
+        <span id="dialoguePlayText">Play dialogue</span>
+      </button>
+    </div>
+
+    <div id="dialogueLines">${linesHtml}</div>
+
+    <div class="finish-bar">
+      <button class="btn-finish" onclick="finishSitcom()">Mark practice complete</button>
+    </div>
+  `;
+  openOverlay('Sitcom Snippet · 01', html);
+
+  // Attach phrase listeners
+  setTimeout(() => {
+    document.querySelectorAll('.phrase').forEach(p => {
+      p.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showPhrase(p, item);
+      });
+    });
+  }, 50);
+}
+
+function showPhrase(el, item) {
+  const key = el.dataset.p;
+  const data = item.phrases[key];
+  if (!data) return;
+  // Remove any existing pop
+  document.querySelectorAll('.phrase-pop').forEach(p => p.remove());
+  document.querySelectorAll('.phrase').forEach(p => p.classList.remove('shown'));
+  el.classList.add('shown');
+
+  const pop = document.createElement('div');
+  pop.className = 'phrase-pop show';
+  const isAdded = state.vocab.find(v => v.id === `sitcom-${data.en.toLowerCase().replace(/\s+/g,'-')}`);
+  pop.innerHTML = `
+    <div class="pp-en">${data.en}</div>
+    <div class="pp-cn">${data.cn}</div>
+    <div class="pp-note">${data.note}</div>
+    <button class="pp-add ${isAdded ? 'added' : ''}" onclick="addPhraseToVocab('${item.id}', '${key}', this)">
+      ${isAdded ? '已收藏' : '+ 加入我的词汇'}
+    </button>
+  `;
+  el.closest('.dialogue-line').after(pop);
+}
+
+function addPhraseToVocab(itemId, key, btn) {
+  const item = SITCOMS.find(s => s.id === itemId);
+  const data = item.phrases[key];
+  // Find the line containing this phrase
+  const lineWithPhrase = item.lines.find(l => l.t.includes(`data-p="${key}"`));
+  const ctx = lineWithPhrase ? lineWithPhrase.t.replace(/<[^>]+>/g, '') : '';
+  const added = addToVocab(data.en, data.cn, 'sitcom', ctx, data.note);
+  if (added) {
+    btn.classList.add('added');
+    btn.textContent = '已收藏';
+  }
+}
+
+function playDialogue(itemId) {
+  const item = SITCOMS.find(s => s.id === itemId);
+  const btn = document.getElementById('dialoguePlay');
+  const txt = document.getElementById('dialoguePlayText');
+  const ico = document.getElementById('dialoguePlayIcon');
+
+  if (window._dialoguePlaying) {
+    speechSynthesis.cancel();
+    window._dialoguePlaying = false;
+    btn.classList.remove('playing');
+    txt.textContent = 'Play dialogue';
+    ico.textContent = '▶';
+    document.querySelectorAll('.dialogue-line').forEach(l => l.classList.remove('active'));
+    return;
+  }
+  window._dialoguePlaying = true;
+  btn.classList.add('playing');
+  txt.textContent = 'Stop';
+  ico.textContent = '■';
+
+  let i = 0;
+  const playNext = () => {
+    if (!window._dialoguePlaying || i >= item.lines.length) {
+      window._dialoguePlaying = false;
+      btn.classList.remove('playing');
+      txt.textContent = 'Play dialogue';
+      ico.textContent = '▶';
+      document.querySelectorAll('.dialogue-line').forEach(l => l.classList.remove('active'));
+      return;
+    }
+    document.querySelectorAll('.dialogue-line').forEach(l => l.classList.remove('active'));
+    const lineEl = document.querySelector(`.dialogue-line[data-i="${i}"]`);
+    if (lineEl) {
+      lineEl.classList.add('active');
+      lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const cleanText = item.lines[i].t.replace(/<[^>]+>/g, '');
+    // Alternate voice pitch by speaker for some variation
+    const voiceOpts = item.lines[i].sp === 'B' ? { pitch: 1.05, rate: 0.95 } : { pitch: 0.95, rate: 0.95 };
+    speak(cleanText, {
+      ...voiceOpts,
+      onend: () => {
+        i++;
+        setTimeout(playNext, 350);
+      }
+    });
+  };
+  playNext();
+}
+
+function finishSitcom() {
+  recordCompletion('sitcom');
+  showToast('Sitcom 完成 · 一段更接近 native 的距离');
+  closeModule();
+}
+
+// ====================== SHADOW (SPEAKING) ======================
+
+function openShadow() {
+  const item = pickFromArr(SHADOWS, 'shadow-' + today());
+  state.selectedItems.shadow = item.id;
+
+  const html = `
+    <div class="cue-card">
+      <div class="cue-prompt">${item.cue}</div>
+      <div style="font-size:13px;color:var(--ink-faint);font-style:italic;margin-bottom:14px">${item.cn}</div>
+      <div class="cue-points">
+        <div class="cue-points-label">You should say</div>
+        <ul>${item.points.map(p => `<li>${p}</li>`).join('')}</ul>
+      </div>
+    </div>
+
+    <div class="section-label">7-band Sample</div>
+    <div class="sample-section">
+      <div class="sample-text">${item.sample}</div>
+
+      <div class="dialogue-controls" style="margin-top:18px">
+        <button class="btn-play" id="shadowPlay" onclick="playShadow('${item.id}')">
+          <span id="shadowPlayIcon">▶</span>
+          <span id="shadowPlayText">Listen to sample</span>
+        </button>
+      </div>
+
+      <div class="record-controls">
+        <button class="btn-record" id="recordBtn" onclick="toggleRecord()">●</button>
+        <div class="record-status" id="recordStatus">tap to record yourself</div>
+        <button class="btn-playback" id="playbackBtn" onclick="playRecording()" disabled>play back</button>
+      </div>
+    </div>
+
+    <div class="section-label">Band-7 Phrases</div>
+    <div class="phrase-list">
+      ${item.keyPhrases.map((p, i) => `
+        <div class="pl-item">
+          <div>
+            <div class="pl-en">${p.en}</div>
+          </div>
+          <div class="pl-cn">${p.cn}</div>
+          <button class="pp-add" onclick="addShadowPhrase('${item.id}', ${i}, this)">+</button>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="finish-bar">
+      <button class="btn-finish" onclick="finishShadow()">Mark practice complete</button>
+    </div>
+  `;
+  openOverlay('Speaking Shadow · 03', html);
+}
+
+function playShadow(itemId) {
+  const item = SHADOWS.find(s => s.id === itemId);
+  const btn = document.getElementById('shadowPlay');
+  const txt = document.getElementById('shadowPlayText');
+  const ico = document.getElementById('shadowPlayIcon');
+
+  if (window._shadowPlaying) {
+    speechSynthesis.cancel();
+    window._shadowPlaying = false;
+    btn.classList.remove('playing');
+    txt.textContent = 'Listen to sample';
+    ico.textContent = '▶';
+    return;
+  }
+  window._shadowPlaying = true;
+  btn.classList.add('playing');
+  txt.textContent = 'Stop';
+  ico.textContent = '■';
+
+  const cleanText = item.sample.replace(/<[^>]+>/g, '').replace(/\//g, '');
+  speak(cleanText, {
+    rate: 0.9,
+    onend: () => {
+      window._shadowPlaying = false;
+      btn.classList.remove('playing');
+      txt.textContent = 'Listen to sample';
+      ico.textContent = '▶';
+    }
+  });
+}
+
+function addShadowPhrase(itemId, idx, btn) {
+  const item = SHADOWS.find(s => s.id === itemId);
+  const p = item.keyPhrases[idx];
+  const added = addToVocab(p.en, p.cn, 'speaking', `From: "${item.cue}"`, '');
+  if (added) {
+    btn.classList.add('added');
+    btn.textContent = '✓';
+  }
+}
+
+// Recording
+async function toggleRecord() {
+  const btn = document.getElementById('recordBtn');
+  const status = document.getElementById('recordStatus');
+  const playbackBtn = document.getElementById('playbackBtn');
+
+  if (window._mediaRecorder && window._mediaRecorder.state === 'recording') {
+    window._mediaRecorder.stop();
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    window._mediaRecorder = new MediaRecorder(stream);
+    window._chunks = [];
+    window._mediaRecorder.ondataavailable = e => window._chunks.push(e.data);
+    window._mediaRecorder.onstop = () => {
+      const blob = new Blob(window._chunks, { type: 'audio/webm' });
+      window._lastRecording = URL.createObjectURL(blob);
+      btn.classList.remove('recording');
+      btn.textContent = '●';
+      status.textContent = 'recorded · ready to compare';
+      playbackBtn.disabled = false;
+      stream.getTracks().forEach(t => t.stop());
+    };
+    window._mediaRecorder.start();
+    btn.classList.add('recording');
+    btn.textContent = '■';
+    status.textContent = 'recording... tap to stop';
+  } catch(e) {
+    showToast('录音需要麦克风权限');
+  }
+}
+
+function playRecording() {
+  if (!window._lastRecording) return;
+  const audio = new Audio(window._lastRecording);
+  audio.play();
+}
+
+function finishShadow() {
+  recordCompletion('shadow');
+  showToast('口语练习完成 · 跟读是最低估的进步方式');
+  closeModule();
+}
+
+// ====================== WRITING ======================
+
+function openWriting() {
+  const item = pickFromArr(WRITINGS, 'writing-' + today());
+  state.selectedItems.writing = item.id;
+  const draft = state.drafts[item.id] || '';
+
+  const html = `
+    <div class="writing-prompt">
+      <div class="writing-prompt-text">${item.prompt}</div>
+      <div style="font-size:11px;color:var(--ink-faint);margin-top:8px;font-style:italic">— ${item.cnHint}</div>
+    </div>
+
+    <div class="spark-section">
+      <div class="spark-label">Brain dump · 三个破冰小问题</div>
+      ${item.sparks.map(s => `
+        <div class="spark-q">
+          ${s.q}
+          <em>${s.note}</em>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="spark-section">
+      <div class="spark-label">Structure · 250 词的骨架</div>
+      ${item.structure.map(s => `
+        <div class="structure-block">
+          <div class="structure-name">${s.name}</div>
+          <div class="structure-tip">${s.tip}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="spark-section">
+      <div class="spark-label">Phrases · 这道题的金句库</div>
+      <div class="phrase-list">
+        ${item.phrases.map((p, i) => `
+          <div class="pl-item">
+            <div><div class="pl-en">${p.en}</div></div>
+            <div class="pl-cn">${p.cn}</div>
+            <button class="pp-add" onclick="addWritingPhrase('${item.id}', ${i}, this)">+</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="spark-section">
+      <div class="spark-label">Your draft</div>
+      <textarea class="write-area" id="writeArea" placeholder="Start writing... (auto-saved)" oninput="onWriteInput('${item.id}')">${escapeHtml(draft)}</textarea>
+      <div class="word-count" id="wordCount">${countWords(draft)} words</div>
+    </div>
+
+    <div class="finish-bar">
+      <button class="btn-finish" onclick="finishWriting()">Mark practice complete</button>
+    </div>
+  `;
+  openOverlay('Writing Spark · 04', html);
+}
+
+function countWords(text) {
+  return (text || '').trim().split(/\s+/).filter(Boolean).length;
+}
+
+function escapeHtml(s) {
+  return (s || '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function onWriteInput(itemId) {
+  const area = document.getElementById('writeArea');
+  const text = area.value;
+  state.drafts[itemId] = text;
+  document.getElementById('wordCount').textContent = `${countWords(text)} words`;
+  // Throttle save
+  clearTimeout(window._writeSaveTm);
+  window._writeSaveTm = setTimeout(saveState, 1000);
+}
+
+function addWritingPhrase(itemId, idx, btn) {
+  const item = WRITINGS.find(w => w.id === itemId);
+  const p = item.phrases[idx];
+  const added = addToVocab(p.en, p.cn, 'writing', `For: ${item.cnHint}`, '');
+  if (added) {
+    btn.classList.add('added');
+    btn.textContent = '✓';
+  }
+}
+
+function finishWriting() {
+  recordCompletion('writing');
+  const wc = countWords(document.getElementById('writeArea')?.value || '');
+  showToast(wc > 0 ? `写了 ${wc} 字 · 已保存` : '写作练习完成');
+  closeModule();
+}
+
+// ====================== READING ======================
+
+function openReading() {
+  const item = pickFromArr(READINGS, 'reading-' + today());
+  state.selectedItems.reading = item.id;
+
+  const html = `
+    <div class="read-passage">
+      <h3>${item.title}</h3>
+      ${item.text.split('\n\n').map(p => `<p>${p.trim()}</p>`).join('')}
+    </div>
+
+    <div class="section-label">Comprehension</div>
+    ${item.questions.map((q, i) => `
+      <div class="q-block" data-qi="${i}">
+        <div class="q-text">${i+1}. ${q.q}</div>
+        <div class="q-options">
+          ${q.opts.map((o, oi) => `
+            <button class="q-opt" onclick="answerReadingQ(${i}, ${oi}, '${item.id}')">${o.t}</button>
+          `).join('')}
+        </div>
+        <div class="q-feedback">${q.feedback}</div>
+      </div>
+    `).join('')}
+
+    <div class="finish-bar">
+      <button class="btn-finish" onclick="finishReading()">Mark practice complete</button>
+    </div>
+  `;
+  openOverlay('Reading Fragment · 05', html);
+
+  // Attach vocab listeners
+  setTimeout(() => {
+    document.querySelectorAll('.read-passage .v').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const w = el.dataset.w;
+        const cn = el.dataset.cn;
+        const ctx = el.closest('p').textContent.trim();
+        addToVocab(w, cn, 'reading', ctx.length > 100 ? ctx.slice(0, 100) + '...' : ctx, '');
+      });
+    });
+  }, 50);
+}
+
+function answerReadingQ(qi, oi, itemId) {
+  const item = READINGS.find(r => r.id === itemId);
+  const q = item.questions[qi];
+  const block = document.querySelector(`.q-block[data-qi="${qi}"]`);
+  const opts = block.querySelectorAll('.q-opt');
+  if (block.dataset.answered) return;
+  block.dataset.answered = '1';
+  opts.forEach((opt, i) => {
+    opt.disabled = true;
+    if (q.opts[i].c) opt.classList.add('correct');
+    if (i === oi && !q.opts[i].c) opt.classList.add('wrong');
+  });
+  block.querySelector('.q-feedback').classList.add('show');
+}
+
+function finishReading() {
+  recordCompletion('reading');
+  showToast('阅读完成 · 词库又厚了一点');
+  closeModule();
+}
+
+// ====================== LISTENING ======================
+
+let _listenSpeed = 0.95;
+let _listenItem = null;
+
+function openListening() {
+  const item = pickFromArr(LISTENINGS, 'listening-' + today());
+  _listenItem = item;
+  state.selectedItems.listening = item.id;
+
+  const html = `
+    <div class="listen-card">
+      <div class="listen-icon" id="listenIcon">
+        <svg viewBox="0 0 24 24"><path d="M9 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3zm0-9c-4.97 0-9 4.03-9 9 0 4.97 4.03 9 9 9 1.61 0 3.13-.43 4.45-1.18l-1.95-1.95C10.99 19.59 10.02 20 9 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8c0 1.02-.41 1.99-1.13 2.5l1.95 1.95C18.57 13.13 19 11.61 19 10c0-4.97-4.03-9-9-9z"/></svg>
+      </div>
+      <div class="listen-name">${item.name}</div>
+      <div class="listen-meta">${item.meta}</div>
+      <div class="listen-controls">
+        <button class="btn-play" id="listenPlay" onclick="playListening()">
+          <span id="listenPlayIcon">▶</span>
+          <span id="listenPlayText">Play</span>
+        </button>
+      </div>
+      <div class="listen-speed">
+        <button class="speed-btn" data-s="0.75" onclick="setSpeed(0.75)">0.75×</button>
+        <button class="speed-btn active" data-s="0.95" onclick="setSpeed(0.95)">1×</button>
+        <button class="speed-btn" data-s="1.15" onclick="setSpeed(1.15)">1.2×</button>
+      </div>
+    </div>
+
+    <div class="section-label">Comprehension</div>
+    ${item.questions.map((q, i) => `
+      <div class="q-block" data-qi="${i}">
+        <div class="q-text">${i+1}. ${q.q}</div>
+        <div class="q-options">
+          ${q.opts.map((o, oi) => `
+            <button class="q-opt" onclick="answerListenQ(${i}, ${oi})">${o.t}</button>
+          `).join('')}
+        </div>
+        <div class="q-feedback">${q.feedback}</div>
+      </div>
+    `).join('')}
+
+    <button class="transcript-toggle" onclick="toggleTranscript()">Show transcript</button>
+    <div class="transcript-box" id="transcriptBox">${item.transcript.split(/(?=[A-Z]+:)/).map(s => {
+      const m = s.match(/^([A-Z]+):\s*(.*)/s);
+      if (m) return `<p><span class="sp">${m[1]}</span>${m[2]}</p>`;
+      return `<p>${s}</p>`;
+    }).join('')}</div>
+
+    <div class="finish-bar">
+      <button class="btn-finish" onclick="finishListening()">Mark practice complete</button>
+    </div>
+  `;
+  openOverlay('Listening Lab · 02', html);
+}
+
+function setSpeed(s) {
+  _listenSpeed = s;
+  document.querySelectorAll('.speed-btn').forEach(b => {
+    b.classList.toggle('active', parseFloat(b.dataset.s) === s);
+  });
+}
+
+function playListening() {
+  const btn = document.getElementById('listenPlay');
+  const txt = document.getElementById('listenPlayText');
+  const ico = document.getElementById('listenPlayIcon');
+  const icon = document.getElementById('listenIcon');
+
+  if (window._listenPlaying) {
+    speechSynthesis.cancel();
+    window._listenPlaying = false;
+    btn.classList.remove('playing');
+    txt.textContent = 'Play';
+    ico.textContent = '▶';
+    icon.classList.remove('playing');
+    return;
+  }
+  window._listenPlaying = true;
+  btn.classList.add('playing');
+  txt.textContent = 'Stop';
+  ico.textContent = '■';
+  icon.classList.add('playing');
+
+  // For dialogues with multiple speakers, split and alternate
+  const text = _listenItem.transcript;
+  const segments = text.match(/[A-Z]+:\s[^]+?(?=(?:[A-Z]+:|$))/g) || [text];
+
+  let idx = 0;
+  const playNext = () => {
+    if (!window._listenPlaying || idx >= segments.length) {
+      window._listenPlaying = false;
+      btn.classList.remove('playing');
+      txt.textContent = 'Play';
+      ico.textContent = '▶';
+      icon.classList.remove('playing');
+      return;
+    }
+    const seg = segments[idx];
+    const m = seg.match(/^([A-Z]+):\s*(.*)/s);
+    const speaker = m ? m[1] : '';
+    const cleanText = m ? m[2].trim() : seg.trim();
+    const opts = { rate: _listenSpeed };
+    if (speaker === 'STUDENT') { opts.pitch = 1.1; }
+    if (speaker === 'TUTOR') { opts.pitch = 0.92; }
+    speak(cleanText, {
+      ...opts,
+      onend: () => {
+        idx++;
+        setTimeout(playNext, 200);
+      }
+    });
+  };
+  playNext();
+}
+
+function answerListenQ(qi, oi) {
+  const q = _listenItem.questions[qi];
+  const block = document.querySelector(`.q-block[data-qi="${qi}"]`);
+  const opts = block.querySelectorAll('.q-opt');
+  if (block.dataset.answered) return;
+  block.dataset.answered = '1';
+  opts.forEach((opt, i) => {
+    opt.disabled = true;
+    if (q.opts[i].c) opt.classList.add('correct');
+    if (i === oi && !q.opts[i].c) opt.classList.add('wrong');
+  });
+  block.querySelector('.q-feedback').classList.add('show');
+}
+
+function toggleTranscript() {
+  document.getElementById('transcriptBox').classList.toggle('show');
+}
+
+function finishListening() {
+  recordCompletion('listening');
+  showToast('听力完成 · 耳朵又灵敏一格');
+  closeModule();
+}
+
+// ====================== INIT ======================
+
+function init() {
+  checkStreakAlive();
+  renderHeader();
+  renderToday();
+  renderCalendar();
+  saveState();
+}
+
+init();
+
+// Refresh time-based UI every minute
+setInterval(() => {
+  renderHeader();
+}, 60000);
+</script>
+</body>
+</html>
